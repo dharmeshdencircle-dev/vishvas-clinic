@@ -865,6 +865,9 @@ function Footer() {
         <p className="text-xs text-muted-foreground">
           © 2026 Dr. Khushali's Spine Clinic, Rajkot. સર્વ હક્કો સુરક્ષિત.
         </p>
+        <p className="text-[11px] tracking-wide text-muted-foreground/80">
+          This site is developed using AI by Dr. Khushali
+        </p>
       </div>
     </footer>
   );
