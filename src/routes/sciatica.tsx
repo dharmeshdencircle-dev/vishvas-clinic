@@ -343,11 +343,16 @@ function SciaticaPage() {
       </main>
 
       <footer className="border-t border-border/60 bg-background">
-        <div className="mx-auto max-w-6xl px-4 py-8 text-center text-xs text-muted-foreground sm:px-6">
-          © {new Date().getFullYear()} Dr. Khushali's Spine Clinic, Rajkot.{" "}
-          <Link to="/" className="text-primary hover:underline">
-            Home
-          </Link>
+        <div className="mx-auto max-w-6xl px-4 py-8 text-center text-xs text-muted-foreground sm:px-6 flex flex-col gap-2 items-center justify-center">
+          <div>
+            © {new Date().getFullYear()} Dr. Khushali's Spine Clinic, Rajkot.{" "}
+            <Link to="/" className="text-primary hover:underline">
+              Home
+            </Link>
+          </div>
+          <div className="text-[11px] tracking-wide text-muted-foreground/80">
+            This site is developed using AI by Dr. Khushali
+          </div>
         </div>
       </footer>
     </div>
