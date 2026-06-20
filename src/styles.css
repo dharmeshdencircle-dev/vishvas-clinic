@@ -40,35 +40,7 @@
 :root {
   --radius: 0.875rem;
 
-  /* Dark theme (default) */
-  --background: oklch(0.13 0 0);
-  --foreground: oklch(1 0 0);
-
-  --card: oklch(0.17 0 0);
-  --card-foreground: oklch(1 0 0);
-  --surface: oklch(0.17 0 0);
-
-  --primary: oklch(0.68 0.17 28);
-  --primary-foreground: oklch(1 0 0);
-
-  --secondary: oklch(0.22 0 0);
-  --secondary-foreground: oklch(1 0 0);
-
-  --muted: oklch(0.2 0 0);
-  --muted-foreground: oklch(0.82 0 0);
-
-  --accent: oklch(0.68 0.17 28);
-  --accent-foreground: oklch(1 0 0);
-
-  --border: oklch(0.32 0.005 28);
-  --ring: oklch(0.68 0.17 28);
-
-  --map-filter: invert(0.92) hue-rotate(180deg);
-  --logo-bg: oklch(0.13 0 0);
-  --logo-fg: oklch(1 0 0);
-}
-
-:root.light {
+  /* Light theme (default) */
   --background: oklch(0.985 0 0);
   --foreground: oklch(0.18 0 0);
 
@@ -93,6 +65,35 @@
 
   --map-filter: none;
   --logo-bg: oklch(0.18 0 0);
+  --logo-fg: oklch(1 0 0);
+}
+
+:root.dark {
+  /* Dark theme */
+  --background: oklch(0.13 0 0);
+  --foreground: oklch(1 0 0);
+
+  --card: oklch(0.17 0 0);
+  --card-foreground: oklch(1 0 0);
+  --surface: oklch(0.17 0 0);
+
+  --primary: oklch(0.68 0.17 28);
+  --primary-foreground: oklch(1 0 0);
+
+  --secondary: oklch(0.22 0 0);
+  --secondary-foreground: oklch(1 0 0);
+
+  --muted: oklch(0.2 0 0);
+  --muted-foreground: oklch(0.82 0 0);
+
+  --accent: oklch(0.68 0.17 28);
+  --accent-foreground: oklch(1 0 0);
+
+  --border: oklch(0.32 0.005 28);
+  --ring: oklch(0.68 0.17 28);
+
+  --map-filter: invert(0.92) hue-rotate(180deg);
+  --logo-bg: oklch(0.13 0 0);
   --logo-fg: oklch(1 0 0);
 }
 

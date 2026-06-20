@@ -185,16 +185,16 @@ function Logo({ size = "sm" }: { size?: "sm" | "md" }) {
 }
 
 function useTheme() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
   useEffect(() => {
-    const saved = (localStorage.getItem("theme") as "dark" | "light" | null) ?? "dark";
+    const saved = (localStorage.getItem("theme") as "dark" | "light" | null) ?? "light";
     setTheme(saved);
-    document.documentElement.classList.toggle("light", saved === "light");
+    document.documentElement.classList.toggle("dark", saved === "dark");
   }, []);
   const toggle = () => {
-    const next = theme === "dark" ? "light" : "dark";
+    const next = theme === "light" ? "dark" : "light";
     setTheme(next);
-    document.documentElement.classList.toggle("light", next === "light");
+    document.documentElement.classList.toggle("dark", next === "dark");
     localStorage.setItem("theme", next);
   };
   return { theme, toggle };
