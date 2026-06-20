@@ -198,6 +198,7 @@ function Index() {
         <Pricing />
         <Timing />
         <InstagramFeed />
+        <FAQ />
         <Contact />
       </main>
       <Footer />
