@@ -1,0 +1,9 @@
+# Dr. Khushali's Spine Clinic
+
+> Female chiropractor in Rajkot, India offering non-surgical Bone Setting treatment for spine, joint, and nerve pain — no medication, no injections, no surgery.
+
+Dr. Khushali H. Patel runs Vishvas Clinic in Ramnagar, Kothariya Chowkdi, Rajkot. The clinic specialises in chiropractic Bone Setting for neck, back, shoulder, knee, elbow, hand and leg pain, sciatica, and numbness. The site is in Gujarati. Tagline: "Your Spine, Our Priority".
+
+## Pages
+
+- [Home](/): Clinic overview, doctor profile, conditions treated, pricing, clinic hours, and contact details.

@@ -21,11 +21,56 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Dr. Khushali's Spine Clinic, Rajkot | મણકા અને સાંધાના દુખાવાની સારવાર" },
+      { title: "Dr. Khushali's Spine Clinic, Rajkot" },
       {
         name: "description",
         content:
           "રાજકોટની વિશ્વાસપાત્ર મહિલા કાઇરોપ્રેક્ટર ડૉ. ખુશાલી પટેલ દ્વારા Bone Setting સારવાર. કોઈ દવા નહીં, કોઈ ઈન્જેક્શન નહીં, કોઈ ઓપરેશન નહીં.",
+      },
+      { property: "og:url", content: "https://vishvas-clinic.lovable.app/" },
+    ],
+    links: [{ rel: "canonical", href: "https://vishvas-clinic.lovable.app/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Physician",
+          name: "Dr. Khushali's Spine Clinic",
+          alternateName: "Vishvas Clinic",
+          medicalSpecialty: "Chiropractic",
+          url: "https://vishvas-clinic.lovable.app/",
+          telephone: "+91-96628-77200",
+          image: "https://vishvas-clinic.lovable.app/favicon.ico",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Vishvas Clinic, Ramnagar 6, near Akshar Day School, Kothariya Chowkdi",
+            addressLocality: "Rajkot",
+            addressRegion: "Gujarat",
+            postalCode: "360002",
+            addressCountry: "IN",
+          },
+          openingHoursSpecification: [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+              opens: "10:00",
+              closes: "13:00",
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+              opens: "16:00",
+              closes: "21:00",
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: "Sunday",
+              opens: "10:00",
+              closes: "13:00",
+            },
+          ],
+        }),
       },
     ],
   }),
