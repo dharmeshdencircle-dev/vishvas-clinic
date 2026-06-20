@@ -34,7 +34,7 @@ export const Route = createFileRoute("/")({
 const PHONE = "+919662877200";
 const TEL = "tel:+919662877200";
 const WHATSAPP = "https://wa.me/919662877200";
-const INSTAGRAM = "https://www.instagram.com/vishvas_clinic_2019/";
+const INSTAGRAM = "https://www.instagram.com/vishvas_clinic_rajkot/";
 const MAPS = "https://maps.app.goo.gl/ZttyqMB9EEZNJdxz7";
 const MAPS_EMBED =
   "https://www.google.com/maps?q=Vishvas+Clinic+Ramnagar+Kothariya+Chowkdi+Rajkot&output=embed";
