@@ -78,6 +78,55 @@ export const Route = createFileRoute("/")({
           ],
         }),
       },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "શું સારવાર દરમિયાન દવા કે ઈન્જેક્શન આપવામાં આવે છે?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "ના. અમારી સારવાર સંપૂર્ણપણે દવા, ઈન્જેક્શન અને ઓપરેશન વગરની છે. માત્ર Bone Setting પદ્ધતિ દ્વારા કાયમી રાહત આપવામાં આવે છે.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "કેટલા sessions જરૂરી પડે?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "મોટાભાગના દર્દીઓને ૩ થી ૫ sessions માં સ્પષ્ટ ફરક અનુભવાય છે.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "શું સારવાર દરમિયાન દુખાવો થાય?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "ના. Bone Setting એ સલામત manual technique છે; મોટાભાગના દર્દીઓ પહેલા session પછી જ રાહત અનુભવે છે.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Appointment કેવી રીતે લેવી?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "+91 96628 77200 પર ફોન કે WhatsApp કરી સમય નક્કી કરો.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "ક્લિનિક ક્યાં છે અને સમય શું છે?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "વિશ્વાસ ક્લિનિક, રામનગર ૬, કોઠારિયા ચોકડી, રાજકોટ. સોમ–શનિ ૧૦–૧, ૪–૯; રવિ ૧૦–૧.",
+              },
+            },
+          ],
+        }),
+      },
     ],
   }),
   component: Index,
