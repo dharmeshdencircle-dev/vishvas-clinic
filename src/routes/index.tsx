@@ -214,13 +214,16 @@ function Navbar() {
         <a href="#hero" className="min-w-0">
           <Logo />
         </a>
-        <a
-          href={TEL}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground shadow-[var(--shadow-soft)] transition hover:opacity-90 sm:px-5 sm:py-2.5 sm:text-sm"
-        >
-          <Phone className="h-3.5 w-3.5" />
-          અત્યારે કૉલ કરો
-        </a>
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <ThemeToggle />
+          <a
+            href={TEL}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground shadow-[var(--shadow-soft)] transition hover:opacity-90 sm:px-5 sm:py-2.5 sm:text-sm"
+          >
+            <Phone className="h-3.5 w-3.5" />
+            અત્યારે કૉલ કરો
+          </a>
+        </div>
       </div>
     </header>
   );
