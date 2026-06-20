@@ -287,7 +287,7 @@ function Hero() {
           </a>
           <a
             href="#timing"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-transparent px-7 py-3.5 text-base font-semibold text-white transition duration-300 hover:scale-[1.03] hover:bg-white/5 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-foreground/30 bg-transparent px-7 py-3.5 text-base font-semibold text-foreground transition duration-300 hover:scale-[1.03] hover:bg-foreground/5 sm:w-auto"
           >
             <Clock className="h-4 w-4" />
             ક્લિનિક નો સમય જુઓ
