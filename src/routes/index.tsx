@@ -210,38 +210,39 @@ function Hero() {
           <span className="font-latin tracking-wider">YOUR SPINE, OUR PRIORITY</span>
         </span>
 
-        <h1 className="mt-6 font-display text-3xl font-extrabold leading-[1.25] text-foreground sm:text-5xl md:text-6xl">
+        <h1 className="reveal mt-6 font-display text-3xl font-extrabold leading-[1.25] text-foreground sm:text-5xl md:text-6xl">
           મણકા અને સાંધાના દુખાવામાંથી{" "}
-          <span className="text-primary">કાયમી રાહત</span>
+          <span className="shimmer-text">કાયમી રાહત</span>
         </h1>
 
-        <p className="mx-auto mt-6 max-w-xl text-base font-medium text-muted-foreground sm:text-lg">
+        <p className="reveal delay-1 mx-auto mt-6 max-w-xl text-base font-medium text-muted-foreground sm:text-lg">
           કોઈ દવા નહીં <span className="text-primary">•</span> કોઈ ઈન્જેક્શન નહીં{" "}
           <span className="text-primary">•</span> કોઈ ઓપરેશન નહીં
         </p>
 
-        <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+        <p className="reveal delay-2 mt-3 text-sm text-muted-foreground sm:text-base">
           માત્ર ૩ થી ૫ સેશનમાં ફરક અનુભવો
         </p>
 
-        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="reveal delay-3 mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
             href={WHATSAPP}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition hover:translate-y-[-1px] sm:w-auto"
+            className="pulse-ring inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition duration-300 hover:translate-y-[-2px] hover:scale-[1.03] sm:w-auto"
           >
             <MessageCircle className="h-4 w-4" />
             WhatsApp પર સંપર્ક કરો
           </a>
           <a
             href="#timing"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-transparent px-7 py-3.5 text-base font-semibold text-white transition hover:bg-white/5 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-transparent px-7 py-3.5 text-base font-semibold text-white transition duration-300 hover:scale-[1.03] hover:bg-white/5 sm:w-auto"
           >
             <Clock className="h-4 w-4" />
             ક્લિનિક નો સમય જુઓ
           </a>
         </div>
+
       </div>
     </section>
   );
