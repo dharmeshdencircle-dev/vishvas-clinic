@@ -378,12 +378,12 @@ function HowItWorks() {
 
         <ol className="relative mt-12 grid gap-5 md:grid-cols-3">
           <div className="absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent md:block" />
-          {steps.map((s) => (
+          {steps.map((s, i) => (
             <li
               key={s.n}
-              className="relative rounded-2xl border border-border bg-card p-6 text-center"
+              className={`reveal delay-${i + 1} card-lift group relative rounded-2xl border border-border bg-card p-6 text-center`}
             >
-              <div className="mx-auto grid h-14 w-14 place-items-center rounded-full border-2 border-primary bg-background font-display text-2xl font-bold text-primary">
+              <div className="mx-auto grid h-14 w-14 place-items-center rounded-full border-2 border-primary bg-background font-display text-2xl font-bold text-primary transition-transform duration-500 group-hover:rotate-[360deg]">
                 {s.n}
               </div>
               <h3 className="mt-5 font-display text-lg font-bold text-foreground">
@@ -394,6 +394,7 @@ function HowItWorks() {
               </p>
             </li>
           ))}
+
         </ol>
       </div>
     </section>
