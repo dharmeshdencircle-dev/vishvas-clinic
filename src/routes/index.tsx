@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import drKhushali from "@/assets/dr-khushali.png.asset.json";
 import {
@@ -16,6 +16,9 @@ import {
   Sparkles,
   Clock,
   CheckCircle2,
+  Sun,
+  Moon,
+  HelpCircle,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
