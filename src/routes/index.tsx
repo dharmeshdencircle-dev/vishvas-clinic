@@ -253,8 +253,8 @@ function AboutDoctor() {
   return (
     <section id="about" className="px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-[1fr_1.4fr] md:items-center">
-        <div className="mx-auto w-full max-w-xs">
-          <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-full border-2 border-primary p-2">
+        <div className="reveal reveal-left mx-auto w-full max-w-xs">
+          <div className="float-slow relative mx-auto aspect-square w-full overflow-hidden rounded-full border-2 border-primary p-2 shadow-[var(--shadow-glow)] transition hover:scale-[1.02]">
             <img
               src={drKhushali.url}
               alt="ડૉ. ખુશાલી એચ. પટેલ"
@@ -267,7 +267,7 @@ function AboutDoctor() {
           </div>
         </div>
 
-        <div>
+        <div className="reveal reveal-right">
           <span className="font-latin text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">
             About
           </span>
@@ -287,10 +287,10 @@ function AboutDoctor() {
               { k: "10+", v: "વર્ષનો અનુભવ" },
               { k: "100+", v: "સંતુષ્ટ દર્દીઓ" },
               { k: "3–5", v: "સેશનમાં રાહત" },
-            ].map((s) => (
+            ].map((s, i) => (
               <div
                 key={s.v}
-                className="rounded-xl border border-border bg-card p-3 text-center sm:p-4"
+                className={`reveal delay-${i + 1} card-lift rounded-xl border border-border bg-card p-3 text-center sm:p-4`}
               >
                 <div className="font-latin text-xl font-extrabold text-primary sm:text-3xl">
                   {s.k}
@@ -302,6 +302,7 @@ function AboutDoctor() {
             ))}
           </div>
         </div>
+
       </div>
     </section>
   );
