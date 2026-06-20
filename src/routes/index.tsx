@@ -470,7 +470,7 @@ function Pricing() {
         </div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-2">
-          <div className="rounded-2xl border border-border bg-card p-7 text-center">
+          <div className="reveal reveal-left card-lift rounded-2xl border border-border bg-card p-7 text-center">
             <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
               પ્રથમ મુલાકાત
             </p>
@@ -480,7 +480,7 @@ function Pricing() {
               <span className="font-display text-xl font-bold">બિલકુલ મફત</span>
             </div>
           </div>
-          <div className="rounded-2xl border-2 border-primary bg-card p-7 text-center shadow-[var(--shadow-glow)]">
+          <div className="reveal reveal-right card-lift rounded-2xl border-2 border-primary bg-card p-7 text-center shadow-[var(--shadow-glow)]">
             <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
               સારવાર સેશન
             </p>
@@ -491,6 +491,7 @@ function Pricing() {
             <p className="mt-2 text-sm text-muted-foreground">પ્રતિ સેશન</p>
           </div>
         </div>
+
         <p className="mt-5 text-center text-xs text-muted-foreground sm:text-sm">
           ફી સારવારની જટિલતા પ્રમાણે નક્કી થાય છે
         </p>
