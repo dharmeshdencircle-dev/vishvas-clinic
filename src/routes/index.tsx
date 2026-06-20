@@ -433,12 +433,12 @@ function WhyChooseUs() {
         </div>
 
         <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {items.map(({ icon: Icon, title, desc }) => (
+          {items.map(({ icon: Icon, title, desc }, i) => (
             <div
               key={title}
-              className="rounded-2xl border border-border bg-background p-7"
+              className={`reveal delay-${i + 1} card-lift group rounded-2xl border border-border bg-background p-7`}
             >
-              <div className="grid h-14 w-14 place-items-center rounded-xl border border-primary/30 bg-primary/10">
+              <div className="grid h-14 w-14 place-items-center rounded-xl border border-primary/30 bg-primary/10 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
                 <Icon className="h-7 w-7 text-primary" />
               </div>
               <h3 className="mt-5 font-display text-xl font-bold text-foreground">
@@ -449,6 +449,7 @@ function WhyChooseUs() {
               </p>
             </div>
           ))}
+
         </div>
       </div>
     </section>
