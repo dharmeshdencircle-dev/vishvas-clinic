@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { Phone, MessageCircle, MapPin, CheckCircle2, Activity, Bone, Footprints, Sparkles } from "lucide-react";
 
 const URL = "https://vishvas-clinic.lovable.app/sciatica";
@@ -119,6 +120,11 @@ const steps = [
 ];
 
 function SciaticaPage() {
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    document.documentElement.classList.toggle("dark", saved === "dark");
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
