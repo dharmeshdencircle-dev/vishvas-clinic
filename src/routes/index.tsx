@@ -720,7 +720,7 @@ function Contact() {
               title="Vishvas Clinic Location"
               src={MAPS_EMBED}
               className="h-72 w-full md:h-full"
-              style={{ border: 0, filter: "invert(0.92) hue-rotate(180deg)" }}
+              style={{ border: 0, filter: "var(--map-filter)" }}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
