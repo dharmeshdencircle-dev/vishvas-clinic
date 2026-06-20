@@ -662,6 +662,70 @@ function InstagramFeed() {
   );
 }
 
+function FAQ() {
+  const items = [
+    {
+      q: "શું સારવાર દરમિયાન દવા કે ઈન્જેક્શન આપવામાં આવે છે?",
+      a: "ના. અમારી સારવાર સંપૂર્ણપણે દવા, ઈન્જેક્શન અને ઓપરેશન વગરની છે. માત્ર Bone Setting પદ્ધતિ દ્વારા કાયમી રાહત આપવામાં આવે છે.",
+    },
+    {
+      q: "કેટલા sessions જરૂરી પડે?",
+      a: "મોટાભાગના દર્દીઓને ૩ થી ૫ sessions માં સ્પષ્ટ ફરક અનુભવાય છે. દુખાવાની તીવ્રતા પ્રમાણે ડૉ. ખુશાલી પ્રથમ assessment પછી ચોક્કસ યોજના આપે છે.",
+    },
+    {
+      q: "શું સારવાર દરમિયાન દુખાવો થાય?",
+      a: "ના. Bone Setting એ સલામત manual technique છે. મોટાભાગના દર્દીઓ પહેલા session પછી જ રાહતની અનુભૂતિ કરે છે.",
+    },
+    {
+      q: "Appointment કેવી રીતે લેવી?",
+      a: "પહેલા +91 96628 77200 પર ફોન કે WhatsApp કરો અને સમય નક્કી કરો. appointment વગર સીધા આવવાનું ટાળો.",
+    },
+    {
+      q: "ક્લિનિક ક્યાં આવેલું છે અને સમય શું છે?",
+      a: "વિશ્વાસ ક્લિનિક, રામનગર ૬, અક્ષર ડે સ્કૂલ પાસે, કોઠારિયા ચોકડી, રાજકોટ. સોમ–શનિ: ૧૦:૦૦–૧:૦૦ અને ૪:૦૦–૯:૦૦. રવિવાર: ૧૦:૦૦–૧:૦૦.",
+    },
+  ];
+  return (
+    <section id="faq" className="px-4 py-16 sm:px-6 sm:py-24">
+      <div className="mx-auto max-w-3xl">
+        <div className="text-center">
+          <span className="font-latin text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">
+            FAQ
+          </span>
+          <h2 className="mt-2 font-display text-3xl font-bold text-foreground sm:text-4xl">
+            વારંવાર પૂછાતા પ્રશ્નો
+          </h2>
+          <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+            તમારા સામાન્ય સવાલોના જવાબો
+          </p>
+        </div>
+
+        <div className="mt-10 space-y-3">
+          {items.map((it, i) => (
+            <details
+              key={it.q}
+              className={`reveal delay-${(i % 5) + 1} group rounded-2xl border border-border bg-card p-5 transition hover:border-primary/60`}
+            >
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4">
+                <span className="flex items-start gap-3 font-display text-base font-semibold text-foreground sm:text-lg">
+                  <HelpCircle className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                  {it.q}
+                </span>
+                <span className="mt-1 text-primary transition-transform duration-300 group-open:rotate-45 text-2xl leading-none">
+                  +
+                </span>
+              </summary>
+              <p className="mt-4 pl-8 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {it.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   return (
     <section id="contact" className="bg-[var(--surface)] px-4 py-16 sm:px-6 sm:py-24">
