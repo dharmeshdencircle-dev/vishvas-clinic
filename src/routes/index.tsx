@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import drKhushali from "@/assets/dr-khushali.png.asset.json";
 import {
