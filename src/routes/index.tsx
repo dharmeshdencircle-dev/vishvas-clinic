@@ -3,54 +3,73 @@ import {
   Phone,
   MapPin,
   Instagram,
+  MessageCircle,
+  Bone,
+  Hand,
+  Footprints,
+  Zap,
+  Activity,
   Leaf,
   Stethoscope,
   Sparkles,
-  ShieldCheck,
-  Hand,
-  Footprints,
-  Activity,
-  Zap,
-  ArrowRight,
+  Clock,
+  CheckCircle2,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Vishvas Clinic, Rajkot | ડૉ. ખુશાલી એચ. પટેલ - કાઇરોપ્રેક્ટર" },
+      { title: "Dr. Khushali's Spine Clinic, Rajkot | મણકા અને સાંધાના દુખાવાની સારવાર" },
       {
         name: "description",
         content:
-          "વિશ્વાસ સાથે સારવાર, દવા વગર રાહત. રાજકોટની વિશ્વાસપાત્ર મહિલા કાઇરોપ્રેક્ટર ડૉ. ખુશાલી પટેલ દ્વારા Bone Setting સારવાર. કોઈ દવા નહીં, કોઈ ઈન્જેક્શન નહીં.",
-      },
-      { property: "og:title", content: "Vishvas Clinic - Rajkot" },
-      {
-        property: "og:description",
-        content: "વિશ્વાસ સાથે સારવાર, દવા વગર રાહત",
+          "રાજકોટની વિશ્વાસપાત્ર મહિલા કાઇરોપ્રેક્ટર ડૉ. ખુશાલી પટેલ દ્વારા Bone Setting સારવાર. કોઈ દવા નહીં, કોઈ ઈન્જેક્શન નહીં, કોઈ ઓપરેશન નહીં.",
       },
     ],
   }),
   component: Index,
 });
 
-// Placeholder – user will replace with real number
-const WHATSAPP_NUMBER = "919999999999";
-const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  "નમસ્તે, મારે Vishvas Clinic માં appointment લેવી છે.",
-)}`;
-const MAPS_LINK = "https://maps.app.goo.gl/ZttyqMB9EEZNJdxz7";
-const INSTAGRAM_LINK = "https://www.instagram.com/vishvas_clinic_2019/";
+const PHONE = "+919662877200";
+const TEL = "tel:+919662877200";
+const WHATSAPP = "https://wa.me/919662877200";
+const INSTAGRAM = "https://www.instagram.com/vishvas_clinic_2019/";
+const MAPS = "https://maps.app.goo.gl/ZttyqMB9EEZNJdxz7";
+const MAPS_EMBED =
+  "https://www.google.com/maps?q=Vishvas+Clinic+Ramnagar+Kothariya+Chowkdi+Rajkot&output=embed";
 
 const services = [
-  { icon: Activity, label: "ડોકનો દુખાવો" },
+  { icon: Bone, label: "ડોકનો દુખાવો" },
   { icon: Hand, label: "હાથનો દુખાવો" },
   { icon: Activity, label: "કમરનો દુખાવો" },
   { icon: Footprints, label: "પગનો દુખાવો" },
   { icon: Activity, label: "ગોઠણનો દુખાવો" },
   { icon: Zap, label: "હાથ-પગમાં ચડતી ખાલી" },
   { icon: Hand, label: "કોણીનો દુખાવો" },
-  { icon: Activity, label: "ખભાનો દુખાવો" },
+  { icon: Hand, label: "ખભાનો દુખાવો" },
 ];
+
+function Logo({ size = "sm" }: { size?: "sm" | "md" }) {
+  const dims = size === "sm" ? "h-10" : "h-14";
+  return (
+    <div className={`${dims} inline-flex items-center gap-2.5`}>
+      <div className="relative grid h-full aspect-square shrink-0 place-items-center rounded-md border-2 border-primary bg-black">
+        <svg viewBox="0 0 24 32" className="h-[70%] w-auto text-white" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+          <path d="M12 3v26" />
+          <path d="M8 6h8M7 10h10M6 14h12M6 18h12M7 22h10M8 26h8" />
+        </svg>
+      </div>
+      <div className="flex flex-col leading-tight">
+        <span className="font-latin text-[11px] font-bold uppercase tracking-[0.14em] text-white sm:text-xs">
+          Dr. Khushali's
+        </span>
+        <span className="font-latin text-[10px] font-medium uppercase tracking-[0.22em] text-primary sm:text-[11px]">
+          Spine Clinic
+        </span>
+      </div>
+    </div>
+  );
+}
 
 function Index() {
   return (
@@ -60,8 +79,11 @@ function Index() {
         <Hero />
         <AboutDoctor />
         <Services />
-        <WhyChooseUs />
         <HowItWorks />
+        <WhyChooseUs />
+        <Pricing />
+        <Timing />
+        <InstagramFeed />
         <Contact />
       </main>
       <Footer />
@@ -73,93 +95,134 @@ function Index() {
 function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <a href="#hero" className="flex min-w-0 items-center gap-2.5">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[image:var(--gradient-accent)] text-primary-foreground shadow-[var(--shadow-soft)]">
-            <Leaf className="h-5 w-5" />
-          </span>
-          <span className="flex min-w-0 flex-col leading-tight">
-            <span className="truncate font-display text-base font-bold text-primary sm:text-lg">
-              Vishvas Clinic
-            </span>
-            <span className="truncate text-[11px] text-muted-foreground">
-              ડૉ. ખુશાલી એચ. પટેલ
-            </span>
-          </span>
+      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:px-6">
+        <a href="#hero" className="min-w-0">
+          <Logo />
         </a>
         <a
-          href="#contact"
+          href={TEL}
           className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground shadow-[var(--shadow-soft)] transition hover:opacity-90 sm:px-5 sm:py-2.5 sm:text-sm"
         >
-          સંપર્ક કરો
-          <ArrowRight className="h-3.5 w-3.5" />
+          <Phone className="h-3.5 w-3.5" />
+          અત્યારે કૉલ કરો
         </a>
       </div>
     </header>
   );
 }
 
+function SpineDecor() {
+  return (
+    <svg
+      className="spine-anim pointer-events-none absolute inset-0 h-full w-full opacity-[0.12]"
+      viewBox="0 0 800 800"
+      fill="none"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden
+    >
+      <g stroke="#C0392B" strokeWidth="1.5" strokeLinecap="round">
+        <path d="M400 60 Q 380 200 400 340 Q 420 480 400 620 Q 390 700 400 760" />
+        {Array.from({ length: 18 }).map((_, i) => {
+          const y = 80 + i * 38;
+          const w = 70 - Math.abs(9 - i) * 3;
+          return <path key={i} d={`M${400 - w} ${y} Q 400 ${y - 10} ${400 + w} ${y}`} />;
+        })}
+      </g>
+    </svg>
+  );
+}
+
 function Hero() {
   return (
-    <section
-      id="hero"
-      className="relative overflow-hidden"
-      style={{ background: "var(--gradient-hero)" }}
-    >
-      {/* decorative blobs */}
-      <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-primary/15 blur-3xl" />
-      <div className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-accent/20 blur-3xl" />
+    <section id="hero" className="relative overflow-hidden spine-bg">
+      <SpineDecor />
+      <div className="relative mx-auto max-w-5xl px-4 pb-20 pt-16 text-center sm:px-6 sm:pt-24 md:pb-32 md:pt-32">
+        <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-card/70 px-4 py-1.5 text-[11px] font-semibold text-primary backdrop-blur sm:text-xs">
+          <Sparkles className="h-3 w-3" />
+          <span className="font-latin tracking-wider">YOUR SPINE, OUR PRIORITY</span>
+        </span>
 
-      <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-12 sm:px-6 sm:pt-16 md:pb-28 md:pt-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card/70 px-4 py-1.5 text-xs font-semibold text-primary shadow-[var(--shadow-soft)] backdrop-blur sm:text-sm">
-            <Sparkles className="h-3.5 w-3.5 text-accent" />
-            વિશ્વાસ સાથે સારવાર, દવા વગર રાહત
+        <h1 className="mt-6 font-display text-3xl font-extrabold leading-[1.25] text-foreground sm:text-5xl md:text-6xl">
+          મણકા અને સાંધાના દુખાવામાંથી{" "}
+          <span className="text-primary">કાયમી રાહત</span>
+        </h1>
+
+        <p className="mx-auto mt-6 max-w-xl text-base font-medium text-muted-foreground sm:text-lg">
+          કોઈ દવા નહીં <span className="text-primary">•</span> કોઈ ઈન્જેક્શન નહીં{" "}
+          <span className="text-primary">•</span> કોઈ ઓપરેશન નહીં
+        </p>
+
+        <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+          માત્ર ૩ થી ૫ સેશનમાં ફરક અનુભવો
+        </p>
+
+        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a
+            href={WHATSAPP}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition hover:translate-y-[-1px] sm:w-auto"
+          >
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp પર સંપર્ક કરો
+          </a>
+          <a
+            href="#timing"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-transparent px-7 py-3.5 text-base font-semibold text-white transition hover:bg-white/5 sm:w-auto"
+          >
+            <Clock className="h-4 w-4" />
+            ક્લિનિક નો સમય જુઓ
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AboutDoctor() {
+  return (
+    <section id="about" className="px-4 py-16 sm:px-6 sm:py-24">
+      <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-[1fr_1.4fr] md:items-center">
+        <div className="mx-auto w-full max-w-xs">
+          <div className="relative mx-auto aspect-square w-full rounded-full border-2 border-primary p-2">
+            <div className="grid h-full w-full place-items-center rounded-full bg-card text-center text-sm text-muted-foreground">
+              <div className="px-6">
+                <Stethoscope className="mx-auto h-10 w-10 text-primary" />
+                <p className="mt-3">ડૉક્ટરનો ફોટો<br />જલ્દી આવશે</p>
+              </div>
+            </div>
+          </div>
+          <div className="mx-auto mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary/40 bg-card px-3 py-2 text-xs font-semibold text-primary">
+            🏅 રાજકોટની શ્રેષ્ઠ મહિલા કાઇરોપ્રેક્ટર
+          </div>
+        </div>
+
+        <div>
+          <span className="font-latin text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">
+            About
           </span>
-
-          <h1 className="mt-6 font-display text-3xl font-extrabold leading-[1.2] text-foreground sm:text-5xl md:text-6xl">
-            મણકા અને સાંધાના દુખાવામાંથી{" "}
-            <span className="bg-[image:var(--gradient-accent)] bg-clip-text text-transparent">
-              કાયમી રાહત
-            </span>
-          </h1>
-
-          <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
-            કોઈ દવા નહીં · કોઈ ઈન્જેક્શન નહીં · કોઈ ઓપરેશન નહીં
+          <h2 className="mt-2 font-display text-3xl font-bold text-foreground sm:text-4xl">
+            ડૉ. ખુશાલી એચ. પટેલ વિશે
+          </h2>
+          <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            ડૉ. ખુશાલી એચ. પટેલ રાજકોટના એક અનુભવી અને વિશ્વાસપાત્ર{" "}
+            <strong className="text-foreground">મહિલા કાઇરોપ્રેક્ટર</strong> છે. ૧૦+ વર્ષના
+            અનુભવ સાથે, તેઓ <strong className="text-foreground">Bone Setting</strong>{" "}
+            પદ્ધતિ દ્વારા ૧૦૦+ દર્દીઓને દવા, ઈન્જેક્શન કે ઓપરેશન વગર કાયમી રાહત આપી
+            ચૂક્યા છે.
           </p>
 
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a
-              href={WHATSAPP_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition hover:translate-y-[-1px] hover:opacity-95 sm:w-auto"
-            >
-              <Phone className="h-4 w-4" />
-              અત્યારે સંપર્ક કરો
-            </a>
-            <a
-              href={MAPS_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary/30 bg-card px-7 py-3.5 text-base font-semibold text-primary shadow-[var(--shadow-soft)] transition hover:bg-primary-soft sm:w-auto"
-            >
-              <MapPin className="h-4 w-4" />
-              ક્લિનિક શોધો
-            </a>
-          </div>
-
-          <div className="mx-auto mt-12 grid max-w-2xl grid-cols-3 gap-3 sm:gap-6">
+          <div className="mt-7 grid grid-cols-3 gap-3 sm:gap-4">
             {[
-              { k: "100%", v: "દવા વગર" },
-              { k: "8+", v: "સારવારના પ્રકારો" },
-              { k: "મહિલા", v: "ડૉક્ટર" },
+              { k: "10+", v: "વર્ષનો અનુભવ" },
+              { k: "100+", v: "સંતુષ્ટ દર્દીઓ" },
+              { k: "3–5", v: "સેશનમાં રાહત" },
             ].map((s) => (
               <div
                 key={s.v}
-                className="rounded-2xl border border-border/70 bg-card/70 p-3 backdrop-blur sm:p-5"
+                className="rounded-xl border border-border bg-card p-3 text-center sm:p-4"
               >
-                <div className="font-display text-xl font-bold text-primary sm:text-3xl">
+                <div className="font-latin text-xl font-extrabold text-primary sm:text-3xl">
                   {s.k}
                 </div>
                 <div className="mt-1 text-[11px] text-muted-foreground sm:text-sm">
@@ -174,70 +237,19 @@ function Hero() {
   );
 }
 
-function AboutDoctor() {
-  return (
-    <section id="about" className="px-4 py-16 sm:px-6 sm:py-24">
-      <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-[1fr_1.3fr] md:items-center">
-        <div className="relative mx-auto w-full max-w-sm">
-          <div className="absolute inset-0 -rotate-3 rounded-[2rem] bg-[image:var(--gradient-accent)] opacity-90" />
-          <div className="relative rounded-[2rem] bg-card p-8 shadow-[var(--shadow-card)]">
-            <div className="grid h-20 w-20 place-items-center rounded-2xl bg-primary-soft">
-              <Stethoscope className="h-10 w-10 text-primary" />
-            </div>
-            <h3 className="mt-5 font-display text-2xl font-bold text-foreground">
-              ડૉ. ખુશાલી એચ. પટેલ
-            </h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              કાઇરોપ્રેક્ટર · Bone Setting
-            </p>
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary">
-              <ShieldCheck className="h-3.5 w-3.5 text-accent" />
-              મહિલા કાઇરોપ્રેક્ટર
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-            About
-          </span>
-          <h2 className="mt-2 font-display text-3xl font-bold text-foreground sm:text-4xl">
-            ડૉ. ખુશાલી એચ. પટેલ વિશે
-          </h2>
-          <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            ડૉ. ખુશાલી રાજકોટની વિશ્વાસપાત્ર <strong className="text-foreground">મહિલા કાઇરોપ્રેક્ટર</strong> છે. તેઓ દવા વગરની{" "}
-            <strong className="text-foreground">Bone Setting</strong> પદ્ધતિ દ્વારા મણકા,
-            સાંધા અને સ્નાયુઓના દુખાવામાંથી કાયમી રાહત આપે છે. દરેક દર્દીની સ્થિતિ
-            સમજીને, શાંતિ અને કાળજી સાથે વ્યક્તિગત સારવાર પૂરી પાડવામાં આવે છે —
-            કોઈ ઈન્જેક્શન કે ઓપરેશન વગર.
-          </p>
-          <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            મહિલા દર્દીઓ માટે ખાસ સુરક્ષિત અને આરામદાયક વાતાવરણ — જ્યાં વિશ્વાસ
-            સારવારનો પાયો છે.
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Services() {
   return (
-    <section
-      id="services"
-      className="px-4 py-16 sm:px-6 sm:py-24"
-      style={{ background: "var(--gradient-soft)" }}
-    >
+    <section id="services" className="bg-[var(--surface)] px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+          <span className="font-latin text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">
             Conditions Treated
           </span>
           <h2 className="mt-2 font-display text-3xl font-bold text-foreground sm:text-4xl">
-            આ દુખાવાઓ માં અમે મદદ કરીએ છીએ
+            આ તકલીફોમાં અમે મદદ કરીએ છીએ
           </h2>
-          <p className="mt-4 text-muted-foreground">
-            દવા વગર, ધીરે ધીરે અને કાયમી રાહત માટેની વિશિષ્ટ સારવાર
+          <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+            ફક્ત પુખ્ત વયના દર્દીઓ માટે
           </p>
         </div>
 
@@ -245,70 +257,13 @@ function Services() {
           {services.map(({ icon: Icon, label }) => (
             <div
               key={label}
-              className="group rounded-2xl border border-border/70 bg-card p-5 text-center shadow-[var(--shadow-soft)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-card)] sm:p-6"
+              className="group rounded-2xl border border-border bg-background p-5 text-center transition hover:-translate-y-1 hover:border-primary hover:shadow-[0_0_30px_-8px_rgba(192,57,43,0.5)] sm:p-6"
             >
-              <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-primary-soft transition group-hover:bg-primary group-hover:text-primary-foreground">
-                <Icon className="h-7 w-7 text-primary transition group-hover:text-primary-foreground" />
+              <div className="mx-auto grid h-14 w-14 place-items-center rounded-xl border border-primary/30 bg-primary/10">
+                <Icon className="h-7 w-7 text-primary" />
               </div>
               <div className="mt-4 text-sm font-semibold text-foreground sm:text-base">
                 {label}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function WhyChooseUs() {
-  const items = [
-    {
-      icon: Leaf,
-      title: "દવા વગર સારવાર",
-      desc: "Bone Setting પદ્ધતિથી, કોઈ દવા, ઈન્જેક્શન કે ઓપરેશન વિના સંપૂર્ણ રાહત.",
-    },
-    {
-      icon: Stethoscope,
-      title: "અનુભવી મહિલા ડૉક્ટર",
-      desc: "મહિલા દર્દીઓ માટે સુરક્ષિત, ખાનગી અને આરામદાયક વાતાવરણ.",
-    },
-    {
-      icon: Sparkles,
-      title: "વિશ્વાસ અને કાળજી",
-      desc: "દર્દીનો વિશ્વાસ અમારી સૌથી મોટી તાકાત છે — દરેક સારવારમાં અપાર કાળજી.",
-    },
-  ];
-
-  return (
-    <section id="why" className="px-4 py-16 sm:px-6 sm:py-24">
-      <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-            Why Choose Us
-          </span>
-          <h2 className="mt-2 font-display text-3xl font-bold text-foreground sm:text-4xl">
-            અમને કેમ પસંદ કરશો?
-          </h2>
-        </div>
-
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {items.map(({ icon: Icon, title, desc }) => (
-            <div
-              key={title}
-              className="relative overflow-hidden rounded-3xl border border-border/70 bg-card p-7 shadow-[var(--shadow-soft)]"
-            >
-              <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/5" />
-              <div className="relative">
-                <div className="grid h-14 w-14 place-items-center rounded-2xl bg-[image:var(--gradient-accent)] text-primary-foreground shadow-[var(--shadow-soft)]">
-                  <Icon className="h-7 w-7" />
-                </div>
-                <h3 className="mt-5 font-display text-xl font-bold text-foreground">
-                  {title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  {desc}
-                </p>
               </div>
             </div>
           ))}
@@ -322,58 +277,49 @@ function HowItWorks() {
   const steps = [
     {
       n: "૧",
-      title: "તમારી સમસ્યા જણાવો",
-      desc: "ક્લિનિકમાં આવો અથવા ફોન કરો — તમારી તકલીફ ખુલ્લા મને જણાવો.",
+      title: "ફોન કરો અને સમય નક્કી કરો",
+      desc: "પહેલા ફોન કરો — appointment વગર સીધા આવવાનું ટાળો.",
     },
     {
       n: "૨",
-      title: "તપાસ અને નિદાન",
-      desc: "ડૉ. ખુશાલી તમારી સ્થિતિ ઊંડાણથી સમજશે અને યોગ્ય નિદાન કરશે.",
+      title: "ડૉ. ખુશાલી તમારી સ્થિતિ તપાસે છે",
+      desc: "ઊંડાણથી તપાસ અને યોગ્ય નિદાન કર્યા પછી જ સારવારની યોજના.",
     },
     {
       n: "૩",
-      title: "Bone Setting સારવાર",
-      desc: "દવા વગર, ધીરે ધીરે અને કાયમી રાહત — તમારી પોતાની ગતિએ.",
+      title: "Bone Setting સારવાર શરૂ",
+      desc: "માત્ર ૩ થી ૫ સેશનમાં ફરક અનુભવો — દવા વગર, કાયમી રાહત.",
     },
   ];
 
   return (
-    <section
-      id="how"
-      className="px-4 py-16 sm:px-6 sm:py-24"
-      style={{ background: "var(--gradient-soft)" }}
-    >
+    <section id="how" className="px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-5xl">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-            How it works
+          <span className="font-latin text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">
+            Process
           </span>
           <h2 className="mt-2 font-display text-3xl font-bold text-foreground sm:text-4xl">
-            સારવાર કેવી રીતે થાય છે?
+            સારવાર કેવી રીતે કામ કરે છે?
           </h2>
         </div>
 
-        <ol className="mt-12 grid gap-5 md:grid-cols-3">
-          {steps.map((s, i) => (
+        <ol className="relative mt-12 grid gap-5 md:grid-cols-3">
+          <div className="absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent md:block" />
+          {steps.map((s) => (
             <li
               key={s.n}
-              className="relative rounded-3xl border border-border/70 bg-card p-7 shadow-[var(--shadow-soft)]"
+              className="relative rounded-2xl border border-border bg-card p-6 text-center"
             >
-              <div className="flex items-center gap-4">
-                <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-primary text-2xl font-bold text-primary-foreground shadow-[var(--shadow-soft)]">
-                  {s.n}
-                </div>
-                <div className="h-px flex-1 bg-gradient-to-r from-accent/60 to-transparent" />
+              <div className="mx-auto grid h-14 w-14 place-items-center rounded-full border-2 border-primary bg-background font-display text-2xl font-bold text-primary">
+                {s.n}
               </div>
               <h3 className="mt-5 font-display text-lg font-bold text-foreground">
                 {s.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 {s.desc}
               </p>
-              <span className="absolute right-5 top-5 font-display text-5xl font-bold text-primary/5">
-                0{i + 1}
-              </span>
             </li>
           ))}
         </ol>
@@ -382,73 +328,266 @@ function HowItWorks() {
   );
 }
 
-function Contact() {
+function WhyChooseUs() {
+  const items = [
+    {
+      icon: Leaf,
+      title: "દવા વગર સારવાર",
+      desc: "Bone Setting દ્વારા, બિલકુલ કુદરતી પદ્ધતિથી રાહત.",
+    },
+    {
+      icon: Stethoscope,
+      title: "અનુભવી મહિલા ડૉક્ટર",
+      desc: "મહિલા દર્દીઓ માટે સુરક્ષિત અને આરામદાયક વાતાવરણ.",
+    },
+    {
+      icon: Sparkles,
+      title: "ઝડપી પરિણામ",
+      desc: "માત્ર ૩ થી ૫ સેશનમાં સ્પષ્ટ ફરક અનુભવો.",
+    },
+  ];
+
   return (
-    <section id="contact" className="px-4 py-16 sm:px-6 sm:py-24">
+    <section className="bg-[var(--surface)] px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+          <span className="font-latin text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">
+            Why Choose Us
+          </span>
+          <h2 className="mt-2 font-display text-3xl font-bold text-foreground sm:text-4xl">
+            અમને કેમ પસંદ કરશો?
+          </h2>
+        </div>
+
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {items.map(({ icon: Icon, title, desc }) => (
+            <div
+              key={title}
+              className="rounded-2xl border border-border bg-background p-7"
+            >
+              <div className="grid h-14 w-14 place-items-center rounded-xl border border-primary/30 bg-primary/10">
+                <Icon className="h-7 w-7 text-primary" />
+              </div>
+              <h3 className="mt-5 font-display text-xl font-bold text-foreground">
+                {title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Pricing() {
+  return (
+    <section id="pricing" className="px-4 py-16 sm:px-6 sm:py-24">
+      <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="font-latin text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">
+            Pricing
+          </span>
+          <h2 className="mt-2 font-display text-3xl font-bold text-foreground sm:text-4xl">
+            સારવારની ફી
+          </h2>
+        </div>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <div className="rounded-2xl border border-border bg-card p-7 text-center">
+            <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+              પ્રથમ મુલાકાત
+            </p>
+            <p className="mt-1 font-latin text-xs text-muted-foreground">Consultation</p>
+            <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-primary">
+              <CheckCircle2 className="h-5 w-5" />
+              <span className="font-display text-xl font-bold">બિલકુલ મફત</span>
+            </div>
+          </div>
+          <div className="rounded-2xl border-2 border-primary bg-card p-7 text-center shadow-[var(--shadow-glow)]">
+            <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+              સારવાર સેશન
+            </p>
+            <p className="mt-1 font-latin text-xs text-muted-foreground">Per Session</p>
+            <p className="mt-5 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
+              <span className="font-latin">₹300 – ₹500</span>
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground">પ્રતિ સેશન</p>
+          </div>
+        </div>
+        <p className="mt-5 text-center text-xs text-muted-foreground sm:text-sm">
+          ફી સારવારની જટિલતા પ્રમાણે નક્કી થાય છે
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Timing() {
+  return (
+    <section id="timing" className="bg-[var(--surface)] px-4 py-16 sm:px-6 sm:py-24">
+      <div className="mx-auto max-w-3xl">
+        <div className="text-center">
+          <span className="font-latin text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">
+            Clinic Hours
+          </span>
+          <h2 className="mt-2 font-display text-3xl font-bold text-foreground sm:text-4xl">
+            ક્લિનિકનો સમય
+          </h2>
+        </div>
+
+        <div className="mt-10 overflow-hidden rounded-2xl border border-border bg-background">
+          <div className="grid grid-cols-[1fr_2fr] gap-4 border-b border-border p-5 sm:p-6">
+            <div className="font-display text-base font-bold text-foreground sm:text-lg">
+              સોમ – શનિ
+            </div>
+            <div className="text-right text-sm text-muted-foreground sm:text-base">
+              <div>સવારે ૧૦:૦૦ – બપોરે ૧:૦૦</div>
+              <div>સાંજે ૪:૦૦ – રાત ૯:૦૦</div>
+            </div>
+          </div>
+          <div className="grid grid-cols-[1fr_2fr] gap-4 p-5 sm:p-6">
+            <div className="font-display text-base font-bold text-foreground sm:text-lg">
+              રવિવાર
+            </div>
+            <div className="text-right text-sm text-muted-foreground sm:text-base">
+              સવારે ૧૦:૦૦ – બપોરે ૧:૦૦
+            </div>
+          </div>
+        </div>
+
+        <p className="mt-6 text-center font-display text-base font-bold text-foreground sm:text-lg">
+          અગાઉથી ફોન કરીને સમય નક્કી કરો
+        </p>
+
+        <div className="mt-6 text-center">
+          <a
+            href={TEL}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-[var(--shadow-glow)]"
+          >
+            <Phone className="h-4 w-4" />
+            અત્યારે કૉલ કરો
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function InstagramFeed() {
+  return (
+    <section id="instagram" className="px-4 py-16 sm:px-6 sm:py-24">
+      <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="font-latin text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">
+            Instagram
+          </span>
+          <h2 className="mt-2 font-display text-3xl font-bold text-foreground sm:text-4xl">
+            Instagram પર અમારી સાથે જોડાઓ
+          </h2>
+          <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+            દર્દીઓના અનુભવ, Reels અને Updates
+          </p>
+        </div>
+
+        {/* Elfsight Instagram Feed widget placeholder — paste embed code inside this div */}
+        <div
+          id="instagram-feed"
+          className="mt-10 grid grid-cols-3 gap-2 sm:gap-3"
+        >
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div
+              key={i}
+              className="grid aspect-square place-items-center rounded-xl border border-border bg-card text-muted-foreground"
+            >
+              <Instagram className="h-8 w-8 opacity-40" />
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 text-center">
+          <a
+            href={INSTAGRAM}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-card px-6 py-3 text-sm font-semibold text-foreground transition hover:border-primary hover:bg-primary/10"
+          >
+            <Instagram className="h-4 w-4 text-primary" />
+            Instagram પર ફૉલો કરો
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="contact" className="bg-[var(--surface)] px-4 py-16 sm:px-6 sm:py-24">
+      <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="font-latin text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">
             Contact
           </span>
           <h2 className="mt-2 font-display text-3xl font-bold text-foreground sm:text-4xl">
-            અમારો સંપર્ક કરો
+            અમારો સંપર્ક
           </h2>
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <div className="rounded-3xl border border-border/70 bg-card p-7 shadow-[var(--shadow-soft)] sm:p-9">
-            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-primary-soft">
-              <MapPin className="h-6 w-6 text-primary" />
+          <div className="rounded-2xl border border-border bg-background p-6 sm:p-8">
+            <div className="space-y-5">
+              <div className="flex gap-3">
+                <MapPin className="h-5 w-5 shrink-0 text-primary" />
+                <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  Vishvas Clinic, Ramnagar 6, Nr. Akshar Day School, Kothariya Chowkdi, Rajkot – 360002
+                </p>
+              </div>
+              <div className="flex gap-3">
+                <Phone className="h-5 w-5 shrink-0 text-primary" />
+                <a href={TEL} className="font-latin text-base font-semibold text-foreground hover:text-primary">
+                  +91 96628 77200
+                </a>
+              </div>
+              <div className="flex gap-3">
+                <Clock className="h-5 w-5 shrink-0 text-primary" />
+                <div className="text-sm text-muted-foreground sm:text-base">
+                  <div>સોમ – શનિ: ૧૦:૦૦ – ૧:૦૦, ૪:૦૦ – ૯:૦૦</div>
+                  <div>રવિવાર: ૧૦:૦૦ – ૧:૦૦</div>
+                </div>
+              </div>
             </div>
-            <h3 className="mt-5 font-display text-xl font-bold text-foreground">
-              Vishvas Clinic
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Ramnagar 6, Nr. Akshar Day School,
-              <br />
-              Kothariya Chowkdi, Rajkot,
-              <br />
-              Gujarat 360002
-            </p>
 
-            <div className="mt-7 flex flex-col gap-3">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a
-                href={WHATSAPP_LINK}
+                href={WHATSAPP}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-soft)] transition hover:opacity-90 sm:text-base"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
+              >
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp
+              </a>
+              <a
+                href={TEL}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:bg-white/5"
               >
                 <Phone className="h-4 w-4" />
-                WhatsApp પર સંપર્ક કરો
-              </a>
-              <a
-                href={INSTAGRAM_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/30 bg-card px-6 py-3 text-sm font-semibold text-primary transition hover:bg-primary-soft sm:text-base"
-              >
-                <Instagram className="h-4 w-4" />
-                Instagram પર ફૉલો કરો
-              </a>
-              <a
-                href={MAPS_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-background px-6 py-3 text-sm font-semibold text-foreground transition hover:bg-muted sm:text-base"
-              >
-                <MapPin className="h-4 w-4 text-accent" />
-                Google Maps માં ખોલો
+                કૉલ કરો
               </a>
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[var(--shadow-soft)]">
+          <div className="overflow-hidden rounded-2xl border border-border bg-background">
             <iframe
-              title="Vishvas Clinic Map"
-              src="https://www.google.com/maps?q=Ramnagar+6,+Kothariya+Chowkdi,+Rajkot,+Gujarat+360002&output=embed"
+              title="Vishvas Clinic Location"
+              src={MAPS_EMBED}
+              className="h-72 w-full md:h-full"
+              style={{ border: 0, filter: "invert(0.92) hue-rotate(180deg)" }}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="h-full min-h-[360px] w-full"
             />
           </div>
         </div>
@@ -459,30 +598,24 @@ function Contact() {
 
 function Footer() {
   return (
-    <footer className="border-t border-border/60 bg-card/60 px-4 py-10 sm:px-6">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-        <div className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-[image:var(--gradient-accent)] text-primary-foreground">
-            <Leaf className="h-5 w-5" />
-          </span>
-          <div className="leading-tight">
-            <div className="font-display text-sm font-bold text-primary">
-              Vishvas Clinic
-            </div>
-            <div className="text-[11px] text-muted-foreground">
-              © 2025 · સર્વ હક્કો સુરક્ષિત
-            </div>
-          </div>
-        </div>
+    <footer className="border-t border-border bg-background px-4 py-10 sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 text-center">
+        <Logo />
+        <p className="font-latin text-xs italic tracking-wide text-primary">
+          Your Spine, Our Priority
+        </p>
         <a
-          href={INSTAGRAM_LINK}
+          href={INSTAGRAM}
           target="_blank"
           rel="noopener noreferrer"
+          className="grid h-10 w-10 place-items-center rounded-full border border-border text-muted-foreground transition hover:border-primary hover:text-primary"
           aria-label="Instagram"
-          className="grid h-10 w-10 place-items-center rounded-full border border-border bg-background text-primary transition hover:bg-primary-soft"
         >
           <Instagram className="h-4 w-4" />
         </a>
+        <p className="text-xs text-muted-foreground">
+          © 2026 Dr. Khushali's Spine Clinic, Rajkot. સર્વ હક્કો સુરક્ષિત.
+        </p>
       </div>
     </footer>
   );
@@ -491,13 +624,13 @@ function Footer() {
 function FloatingWhatsApp() {
   return (
     <a
-      href={WHATSAPP_LINK}
+      href={WHATSAPP}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp"
       className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-glow)] transition hover:scale-105"
     >
-      <Phone className="h-6 w-6" />
+      <MessageCircle className="h-6 w-6" />
     </a>
   );
 }
