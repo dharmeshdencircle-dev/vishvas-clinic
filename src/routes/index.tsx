@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import drKhushali from "@/assets/dr-khushali.png.asset.json";
 import {
   Phone,
   MapPin,
@@ -184,13 +185,13 @@ function AboutDoctor() {
     <section id="about" className="px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-[1fr_1.4fr] md:items-center">
         <div className="mx-auto w-full max-w-xs">
-          <div className="relative mx-auto aspect-square w-full rounded-full border-2 border-primary p-2">
-            <div className="grid h-full w-full place-items-center rounded-full bg-card text-center text-sm text-muted-foreground">
-              <div className="px-6">
-                <Stethoscope className="mx-auto h-10 w-10 text-primary" />
-                <p className="mt-3">ડૉક્ટરનો ફોટો<br />જલ્દી આવશે</p>
-              </div>
-            </div>
+          <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-full border-2 border-primary p-2">
+            <img
+              src={drKhushali.url}
+              alt="ડૉ. ખુશાલી એચ. પટેલ"
+              className="h-full w-full rounded-full object-cover"
+              loading="lazy"
+            />
           </div>
           <div className="mx-auto mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary/40 bg-card px-3 py-2 text-xs font-semibold text-primary">
             🏅 રાજકોટની શ્રેષ્ઠ મહિલા કાઇરોપ્રેક્ટર
@@ -542,7 +543,11 @@ function Contact() {
               <div className="flex gap-3">
                 <MapPin className="h-5 w-5 shrink-0 text-primary" />
                 <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  Vishvas Clinic, Ramnagar 6, Nr. Akshar Day School, Kothariya Chowkdi, Rajkot – 360002
+                  વિશ્વાસ ક્લિનિક, રામનગર ૬, અક્ષર ડે સ્કૂલ પાસે, કોઠારિયા ચોકડી, રાજકોટ – ૩૬૦૦૦૨
+                  <br />
+                  <span className="font-latin text-xs text-muted-foreground/80">
+                    Vishvas Clinic, Ramnagar 6, Nr. Akshar Day School, Kothariya Chowkdi, Rajkot – 360002
+                  </span>
                 </p>
               </div>
               <div className="flex gap-3">
