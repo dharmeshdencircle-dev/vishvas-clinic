@@ -118,7 +118,27 @@ function Logo({ size = "sm" }: { size?: "sm" | "md" }) {
   );
 }
 
+function useScrollReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll<HTMLElement>(".reveal");
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -60px 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
 function Index() {
+  useScrollReveal();
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
@@ -138,6 +158,7 @@ function Index() {
     </div>
   );
 }
+
 
 function Navbar() {
   return (
@@ -184,43 +205,45 @@ function Hero() {
     <section id="hero" className="relative overflow-hidden spine-bg">
       <SpineDecor />
       <div className="relative mx-auto max-w-5xl px-4 pb-20 pt-16 text-center sm:px-6 sm:pt-24 md:pb-32 md:pt-32">
-        <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-card/70 px-4 py-1.5 text-[11px] font-semibold text-primary backdrop-blur sm:text-xs">
-          <Sparkles className="h-3 w-3" />
+        <span className="reveal reveal-zoom inline-flex items-center gap-2 rounded-full border border-primary/40 bg-card/70 px-4 py-1.5 text-[11px] font-semibold text-primary backdrop-blur sm:text-xs">
+          <Sparkles className="h-3 w-3 animate-pulse" />
           <span className="font-latin tracking-wider">YOUR SPINE, OUR PRIORITY</span>
         </span>
 
-        <h1 className="mt-6 font-display text-3xl font-extrabold leading-[1.25] text-foreground sm:text-5xl md:text-6xl">
+
+        <h1 className="reveal mt-6 font-display text-3xl font-extrabold leading-[1.25] text-foreground sm:text-5xl md:text-6xl">
           મણકા અને સાંધાના દુખાવામાંથી{" "}
-          <span className="text-primary">કાયમી રાહત</span>
+          <span className="shimmer-text">કાયમી રાહત</span>
         </h1>
 
-        <p className="mx-auto mt-6 max-w-xl text-base font-medium text-muted-foreground sm:text-lg">
+        <p className="reveal delay-1 mx-auto mt-6 max-w-xl text-base font-medium text-muted-foreground sm:text-lg">
           કોઈ દવા નહીં <span className="text-primary">•</span> કોઈ ઈન્જેક્શન નહીં{" "}
           <span className="text-primary">•</span> કોઈ ઓપરેશન નહીં
         </p>
 
-        <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+        <p className="reveal delay-2 mt-3 text-sm text-muted-foreground sm:text-base">
           માત્ર ૩ થી ૫ સેશનમાં ફરક અનુભવો
         </p>
 
-        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="reveal delay-3 mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
             href={WHATSAPP}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition hover:translate-y-[-1px] sm:w-auto"
+            className="pulse-ring inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition duration-300 hover:translate-y-[-2px] hover:scale-[1.03] sm:w-auto"
           >
             <MessageCircle className="h-4 w-4" />
             WhatsApp પર સંપર્ક કરો
           </a>
           <a
             href="#timing"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-transparent px-7 py-3.5 text-base font-semibold text-white transition hover:bg-white/5 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-transparent px-7 py-3.5 text-base font-semibold text-white transition duration-300 hover:scale-[1.03] hover:bg-white/5 sm:w-auto"
           >
             <Clock className="h-4 w-4" />
             ક્લિનિક નો સમય જુઓ
           </a>
         </div>
+
       </div>
     </section>
   );
@@ -230,8 +253,8 @@ function AboutDoctor() {
   return (
     <section id="about" className="px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-[1fr_1.4fr] md:items-center">
-        <div className="mx-auto w-full max-w-xs">
-          <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-full border-2 border-primary p-2">
+        <div className="reveal reveal-left mx-auto w-full max-w-xs">
+          <div className="float-slow relative mx-auto aspect-square w-full overflow-hidden rounded-full border-2 border-primary p-2 shadow-[var(--shadow-glow)] transition hover:scale-[1.02]">
             <img
               src={drKhushali.url}
               alt="ડૉ. ખુશાલી એચ. પટેલ"
@@ -244,7 +267,7 @@ function AboutDoctor() {
           </div>
         </div>
 
-        <div>
+        <div className="reveal reveal-right">
           <span className="font-latin text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">
             About
           </span>
@@ -264,10 +287,10 @@ function AboutDoctor() {
               { k: "10+", v: "વર્ષનો અનુભવ" },
               { k: "100+", v: "સંતુષ્ટ દર્દીઓ" },
               { k: "3–5", v: "સેશનમાં રાહત" },
-            ].map((s) => (
+            ].map((s, i) => (
               <div
                 key={s.v}
-                className="rounded-xl border border-border bg-card p-3 text-center sm:p-4"
+                className={`reveal delay-${i + 1} card-lift rounded-xl border border-border bg-card p-3 text-center sm:p-4`}
               >
                 <div className="font-latin text-xl font-extrabold text-primary sm:text-3xl">
                   {s.k}
@@ -279,6 +302,7 @@ function AboutDoctor() {
             ))}
           </div>
         </div>
+
       </div>
     </section>
   );
@@ -301,12 +325,12 @@ function Services() {
         </div>
 
         <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
-          {services.map(({ icon: Icon, label }) => (
+          {services.map(({ icon: Icon, label }, i) => (
             <div
               key={label}
-              className="group rounded-2xl border border-border bg-background p-5 text-center transition hover:-translate-y-1 hover:border-primary hover:shadow-[0_0_30px_-8px_rgba(192,57,43,0.5)] sm:p-6"
+              className={`reveal delay-${(i % 4) + 1} group card-lift rounded-2xl border border-border bg-background p-5 text-center hover:border-primary sm:p-6`}
             >
-              <div className="mx-auto grid h-14 w-14 place-items-center rounded-xl border border-primary/30 bg-primary/10">
+              <div className="mx-auto grid h-14 w-14 place-items-center rounded-xl border border-primary/30 bg-primary/10 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
                 <Icon className="h-7 w-7 text-primary" />
               </div>
               <div className="mt-4 text-sm font-semibold text-foreground sm:text-base">
@@ -315,6 +339,7 @@ function Services() {
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );
@@ -353,12 +378,12 @@ function HowItWorks() {
 
         <ol className="relative mt-12 grid gap-5 md:grid-cols-3">
           <div className="absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent md:block" />
-          {steps.map((s) => (
+          {steps.map((s, i) => (
             <li
               key={s.n}
-              className="relative rounded-2xl border border-border bg-card p-6 text-center"
+              className={`reveal delay-${i + 1} card-lift group relative rounded-2xl border border-border bg-card p-6 text-center`}
             >
-              <div className="mx-auto grid h-14 w-14 place-items-center rounded-full border-2 border-primary bg-background font-display text-2xl font-bold text-primary">
+              <div className="mx-auto grid h-14 w-14 place-items-center rounded-full border-2 border-primary bg-background font-display text-2xl font-bold text-primary transition-transform duration-500 group-hover:rotate-[360deg]">
                 {s.n}
               </div>
               <h3 className="mt-5 font-display text-lg font-bold text-foreground">
@@ -369,6 +394,7 @@ function HowItWorks() {
               </p>
             </li>
           ))}
+
         </ol>
       </div>
     </section>
@@ -407,12 +433,12 @@ function WhyChooseUs() {
         </div>
 
         <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {items.map(({ icon: Icon, title, desc }) => (
+          {items.map(({ icon: Icon, title, desc }, i) => (
             <div
               key={title}
-              className="rounded-2xl border border-border bg-background p-7"
+              className={`reveal delay-${i + 1} card-lift group rounded-2xl border border-border bg-background p-7`}
             >
-              <div className="grid h-14 w-14 place-items-center rounded-xl border border-primary/30 bg-primary/10">
+              <div className="grid h-14 w-14 place-items-center rounded-xl border border-primary/30 bg-primary/10 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
                 <Icon className="h-7 w-7 text-primary" />
               </div>
               <h3 className="mt-5 font-display text-xl font-bold text-foreground">
@@ -423,6 +449,7 @@ function WhyChooseUs() {
               </p>
             </div>
           ))}
+
         </div>
       </div>
     </section>
@@ -443,7 +470,7 @@ function Pricing() {
         </div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-2">
-          <div className="rounded-2xl border border-border bg-card p-7 text-center">
+          <div className="reveal reveal-left card-lift rounded-2xl border border-border bg-card p-7 text-center">
             <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
               પ્રથમ મુલાકાત
             </p>
@@ -453,7 +480,7 @@ function Pricing() {
               <span className="font-display text-xl font-bold">બિલકુલ મફત</span>
             </div>
           </div>
-          <div className="rounded-2xl border-2 border-primary bg-card p-7 text-center shadow-[var(--shadow-glow)]">
+          <div className="reveal reveal-right card-lift rounded-2xl border-2 border-primary bg-card p-7 text-center shadow-[var(--shadow-glow)]">
             <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
               સારવાર સેશન
             </p>
@@ -464,6 +491,7 @@ function Pricing() {
             <p className="mt-2 text-sm text-muted-foreground">પ્રતિ સેશન</p>
           </div>
         </div>
+
         <p className="mt-5 text-center text-xs text-muted-foreground sm:text-sm">
           ફી સારવારની જટિલતા પ્રમાણે નક્કી થાય છે
         </p>
@@ -672,7 +700,7 @@ function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp"
-      className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-glow)] transition hover:scale-105"
+      className="pulse-ring fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-glow)] transition hover:scale-110"
     >
       <MessageCircle className="h-6 w-6" />
     </a>
