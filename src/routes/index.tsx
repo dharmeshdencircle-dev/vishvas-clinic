@@ -203,7 +203,7 @@ function AboutDoctor() {
             About
           </span>
           <h2 className="mt-2 font-display text-3xl font-bold text-foreground sm:text-4xl">
-            ડૉ. ખુશાલી એચ. પટેલ વિશે
+            ડૉ. ખુશાલી એચ. પટેલ
           </h2>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
             ડૉ. ખુશાલી એચ. પટેલ રાજકોટના એક અનુભવી અને વિશ્વાસપાત્ર{" "}
