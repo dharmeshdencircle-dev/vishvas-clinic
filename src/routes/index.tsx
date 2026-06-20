@@ -106,14 +106,25 @@ function Logo({ size = "sm" }: { size?: "sm" | "md" }) {
   const dims = size === "sm" ? "h-10" : "h-14";
   return (
     <div className={`${dims} inline-flex items-center gap-2.5`}>
-      <div className="relative grid h-full aspect-square shrink-0 place-items-center rounded-md border-2 border-primary bg-black">
-        <svg viewBox="0 0 24 32" className="h-[70%] w-auto text-white" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+      <div
+        className="relative grid h-full aspect-square shrink-0 place-items-center rounded-md border-2 border-primary"
+        style={{ background: "var(--logo-bg)" }}
+      >
+        <svg
+          viewBox="0 0 24 32"
+          className="h-[70%] w-auto"
+          style={{ color: "var(--logo-fg)" }}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        >
           <path d="M12 3v26" />
           <path d="M8 6h8M7 10h10M6 14h12M6 18h12M7 22h10M8 26h8" />
         </svg>
       </div>
       <div className="flex flex-col leading-tight">
-        <span className="font-latin text-[11px] font-bold uppercase tracking-[0.14em] text-white sm:text-xs">
+        <span className="font-latin text-[11px] font-bold uppercase tracking-[0.14em] text-foreground sm:text-xs">
           Dr. Khushali's
         </span>
         <span className="font-latin text-[10px] font-medium uppercase tracking-[0.22em] text-primary sm:text-[11px]">
@@ -121,6 +132,36 @@ function Logo({ size = "sm" }: { size?: "sm" | "md" }) {
         </span>
       </div>
     </div>
+  );
+}
+
+function useTheme() {
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  useEffect(() => {
+    const saved = (localStorage.getItem("theme") as "dark" | "light" | null) ?? "dark";
+    setTheme(saved);
+    document.documentElement.classList.toggle("light", saved === "light");
+  }, []);
+  const toggle = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.classList.toggle("light", next === "light");
+    localStorage.setItem("theme", next);
+  };
+  return { theme, toggle };
+}
+
+function ThemeToggle() {
+  const { theme, toggle } = useTheme();
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border bg-card text-foreground transition hover:border-primary hover:text-primary sm:h-10 sm:w-10"
+    >
+      {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+    </button>
   );
 }
 
