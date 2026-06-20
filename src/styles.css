@@ -40,16 +40,14 @@
 :root {
   --radius: 0.875rem;
 
-  /* #0A0A0A near-black */
+  /* Dark theme (default) */
   --background: oklch(0.13 0 0);
   --foreground: oklch(1 0 0);
 
-  /* #111111 surfaces */
   --card: oklch(0.17 0 0);
   --card-foreground: oklch(1 0 0);
   --surface: oklch(0.17 0 0);
 
-  /* #C0392B deep red — lightened for AA text contrast on dark surfaces */
   --primary: oklch(0.68 0.17 28);
   --primary-foreground: oklch(1 0 0);
 
@@ -64,6 +62,38 @@
 
   --border: oklch(0.32 0.005 28);
   --ring: oklch(0.68 0.17 28);
+
+  --map-filter: invert(0.92) hue-rotate(180deg);
+  --logo-bg: oklch(0.13 0 0);
+  --logo-fg: oklch(1 0 0);
+}
+
+:root.light {
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.18 0 0);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0 0);
+  --surface: oklch(0.965 0 0);
+
+  --primary: oklch(0.55 0.18 28);
+  --primary-foreground: oklch(1 0 0);
+
+  --secondary: oklch(0.94 0 0);
+  --secondary-foreground: oklch(0.18 0 0);
+
+  --muted: oklch(0.95 0 0);
+  --muted-foreground: oklch(0.4 0 0);
+
+  --accent: oklch(0.55 0.18 28);
+  --accent-foreground: oklch(1 0 0);
+
+  --border: oklch(0.88 0.005 28);
+  --ring: oklch(0.55 0.18 28);
+
+  --map-filter: none;
+  --logo-bg: oklch(0.18 0 0);
+  --logo-fg: oklch(1 0 0);
 }
 
 @layer base {

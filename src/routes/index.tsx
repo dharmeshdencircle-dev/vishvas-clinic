@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import drKhushali from "@/assets/dr-khushali.png.asset.json";
 import {
@@ -16,6 +16,9 @@ import {
   Sparkles,
   Clock,
   CheckCircle2,
+  Sun,
+  Moon,
+  HelpCircle,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -75,6 +78,55 @@ export const Route = createFileRoute("/")({
           ],
         }),
       },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "શું સારવાર દરમિયાન દવા કે ઈન્જેક્શન આપવામાં આવે છે?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "ના. અમારી સારવાર સંપૂર્ણપણે દવા, ઈન્જેક્શન અને ઓપરેશન વગરની છે. માત્ર Bone Setting પદ્ધતિ દ્વારા કાયમી રાહત આપવામાં આવે છે.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "કેટલા sessions જરૂરી પડે?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "મોટાભાગના દર્દીઓને ૩ થી ૫ sessions માં સ્પષ્ટ ફરક અનુભવાય છે.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "શું સારવાર દરમિયાન દુખાવો થાય?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "ના. Bone Setting એ સલામત manual technique છે; મોટાભાગના દર્દીઓ પહેલા session પછી જ રાહત અનુભવે છે.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Appointment કેવી રીતે લેવી?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "+91 96628 77200 પર ફોન કે WhatsApp કરી સમય નક્કી કરો.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "ક્લિનિક ક્યાં છે અને સમય શું છે?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "વિશ્વાસ ક્લિનિક, રામનગર ૬, કોઠારિયા ચોકડી, રાજકોટ. સોમ–શનિ ૧૦–૧, ૪–૯; રવિ ૧૦–૧.",
+              },
+            },
+          ],
+        }),
+      },
     ],
   }),
   component: Index,
@@ -103,14 +155,25 @@ function Logo({ size = "sm" }: { size?: "sm" | "md" }) {
   const dims = size === "sm" ? "h-10" : "h-14";
   return (
     <div className={`${dims} inline-flex items-center gap-2.5`}>
-      <div className="relative grid h-full aspect-square shrink-0 place-items-center rounded-md border-2 border-primary bg-black">
-        <svg viewBox="0 0 24 32" className="h-[70%] w-auto text-white" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+      <div
+        className="relative grid h-full aspect-square shrink-0 place-items-center rounded-md border-2 border-primary"
+        style={{ background: "var(--logo-bg)" }}
+      >
+        <svg
+          viewBox="0 0 24 32"
+          className="h-[70%] w-auto"
+          style={{ color: "var(--logo-fg)" }}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        >
           <path d="M12 3v26" />
           <path d="M8 6h8M7 10h10M6 14h12M6 18h12M7 22h10M8 26h8" />
         </svg>
       </div>
       <div className="flex flex-col leading-tight">
-        <span className="font-latin text-[11px] font-bold uppercase tracking-[0.14em] text-white sm:text-xs">
+        <span className="font-latin text-[11px] font-bold uppercase tracking-[0.14em] text-foreground sm:text-xs">
           Dr. Khushali's
         </span>
         <span className="font-latin text-[10px] font-medium uppercase tracking-[0.22em] text-primary sm:text-[11px]">
@@ -118,6 +181,36 @@ function Logo({ size = "sm" }: { size?: "sm" | "md" }) {
         </span>
       </div>
     </div>
+  );
+}
+
+function useTheme() {
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  useEffect(() => {
+    const saved = (localStorage.getItem("theme") as "dark" | "light" | null) ?? "dark";
+    setTheme(saved);
+    document.documentElement.classList.toggle("light", saved === "light");
+  }, []);
+  const toggle = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.classList.toggle("light", next === "light");
+    localStorage.setItem("theme", next);
+  };
+  return { theme, toggle };
+}
+
+function ThemeToggle() {
+  const { theme, toggle } = useTheme();
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border bg-card text-foreground transition hover:border-primary hover:text-primary sm:h-10 sm:w-10"
+    >
+      {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+    </button>
   );
 }
 
@@ -154,6 +247,7 @@ function Index() {
         <Pricing />
         <Timing />
         <InstagramFeed />
+        <FAQ />
         <Contact />
       </main>
       <Footer />
@@ -170,13 +264,16 @@ function Navbar() {
         <a href="#hero" className="min-w-0">
           <Logo />
         </a>
-        <a
-          href={TEL}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground shadow-[var(--shadow-soft)] transition hover:opacity-90 sm:px-5 sm:py-2.5 sm:text-sm"
-        >
-          <Phone className="h-3.5 w-3.5" />
-          અત્યારે કૉલ કરો
-        </a>
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <ThemeToggle />
+          <a
+            href={TEL}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground shadow-[var(--shadow-soft)] transition hover:opacity-90 sm:px-5 sm:py-2.5 sm:text-sm"
+          >
+            <Phone className="h-3.5 w-3.5" />
+            અત્યારે કૉલ કરો
+          </a>
+        </div>
       </div>
     </header>
   );
@@ -240,7 +337,7 @@ function Hero() {
           </a>
           <a
             href="#timing"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-transparent px-7 py-3.5 text-base font-semibold text-white transition duration-300 hover:scale-[1.03] hover:bg-white/5 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-foreground/30 bg-transparent px-7 py-3.5 text-base font-semibold text-foreground transition duration-300 hover:scale-[1.03] hover:bg-foreground/5 sm:w-auto"
           >
             <Clock className="h-4 w-4" />
             ક્લિનિક નો સમય જુઓ
@@ -614,6 +711,70 @@ function InstagramFeed() {
   );
 }
 
+function FAQ() {
+  const items = [
+    {
+      q: "શું સારવાર દરમિયાન દવા કે ઈન્જેક્શન આપવામાં આવે છે?",
+      a: "ના. અમારી સારવાર સંપૂર્ણપણે દવા, ઈન્જેક્શન અને ઓપરેશન વગરની છે. માત્ર Bone Setting પદ્ધતિ દ્વારા કાયમી રાહત આપવામાં આવે છે.",
+    },
+    {
+      q: "કેટલા sessions જરૂરી પડે?",
+      a: "મોટાભાગના દર્દીઓને ૩ થી ૫ sessions માં સ્પષ્ટ ફરક અનુભવાય છે. દુખાવાની તીવ્રતા પ્રમાણે ડૉ. ખુશાલી પ્રથમ assessment પછી ચોક્કસ યોજના આપે છે.",
+    },
+    {
+      q: "શું સારવાર દરમિયાન દુખાવો થાય?",
+      a: "ના. Bone Setting એ સલામત manual technique છે. મોટાભાગના દર્દીઓ પહેલા session પછી જ રાહતની અનુભૂતિ કરે છે.",
+    },
+    {
+      q: "Appointment કેવી રીતે લેવી?",
+      a: "પહેલા +91 96628 77200 પર ફોન કે WhatsApp કરો અને સમય નક્કી કરો. appointment વગર સીધા આવવાનું ટાળો.",
+    },
+    {
+      q: "ક્લિનિક ક્યાં આવેલું છે અને સમય શું છે?",
+      a: "વિશ્વાસ ક્લિનિક, રામનગર ૬, અક્ષર ડે સ્કૂલ પાસે, કોઠારિયા ચોકડી, રાજકોટ. સોમ–શનિ: ૧૦:૦૦–૧:૦૦ અને ૪:૦૦–૯:૦૦. રવિવાર: ૧૦:૦૦–૧:૦૦.",
+    },
+  ];
+  return (
+    <section id="faq" className="px-4 py-16 sm:px-6 sm:py-24">
+      <div className="mx-auto max-w-3xl">
+        <div className="text-center">
+          <span className="font-latin text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">
+            FAQ
+          </span>
+          <h2 className="mt-2 font-display text-3xl font-bold text-foreground sm:text-4xl">
+            વારંવાર પૂછાતા પ્રશ્નો
+          </h2>
+          <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+            તમારા સામાન્ય સવાલોના જવાબો
+          </p>
+        </div>
+
+        <div className="mt-10 space-y-3">
+          {items.map((it, i) => (
+            <details
+              key={it.q}
+              className={`reveal delay-${(i % 5) + 1} group rounded-2xl border border-border bg-card p-5 transition hover:border-primary/60`}
+            >
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4">
+                <span className="flex items-start gap-3 font-display text-base font-semibold text-foreground sm:text-lg">
+                  <HelpCircle className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                  {it.q}
+                </span>
+                <span className="mt-1 text-primary transition-transform duration-300 group-open:rotate-45 text-2xl leading-none">
+                  +
+                </span>
+              </summary>
+              <p className="mt-4 pl-8 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {it.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   return (
     <section id="contact" className="bg-[var(--surface)] px-4 py-16 sm:px-6 sm:py-24">
@@ -660,7 +821,7 @@ function Contact() {
               </a>
               <a
                 href={TEL}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:bg-white/5"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-foreground/30 px-5 py-3 text-sm font-semibold text-foreground hover:bg-foreground/5"
               >
                 <Phone className="h-4 w-4" />
                 કૉલ કરો
@@ -673,7 +834,7 @@ function Contact() {
               title="Vishvas Clinic Location"
               src={MAPS_EMBED}
               className="h-72 w-full md:h-full"
-              style={{ border: 0, filter: "invert(0.92) hue-rotate(180deg)" }}
+              style={{ border: 0, filter: "var(--map-filter)" }}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
