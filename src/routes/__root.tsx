@@ -77,7 +77,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dr. Khushali's Spine Clinic - Rajkot" },
+      { title: "Dr. Khushali's Spine Clinic, Rajkot" },
       { name: "description", content: "વિશ્વાસ સાથે સારવાર, દવા વગર રાહત. રાજકોટની વિશ્વાસપાત્ર મહિલા કાઇરોપ્રેક્ટર દ્વારા Bone Setting સારવાર." },
       { property: "og:title", content: "Dr. Khushali's Spine Clinic - Rajkot" },
       { property: "og:description", content: "વિશ્વાસ સાથે સારવાર, દવા વગર રાહત. રાજકોટની વિશ્વાસપાત્ર મહિલા કાઇરોપ્રેક્ટર દ્વારા Bone Setting સારવાર." },
