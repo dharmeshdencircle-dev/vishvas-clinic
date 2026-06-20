@@ -205,10 +205,11 @@ function Hero() {
     <section id="hero" className="relative overflow-hidden spine-bg">
       <SpineDecor />
       <div className="relative mx-auto max-w-5xl px-4 pb-20 pt-16 text-center sm:px-6 sm:pt-24 md:pb-32 md:pt-32">
-        <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-card/70 px-4 py-1.5 text-[11px] font-semibold text-primary backdrop-blur sm:text-xs">
-          <Sparkles className="h-3 w-3" />
+        <span className="reveal reveal-zoom inline-flex items-center gap-2 rounded-full border border-primary/40 bg-card/70 px-4 py-1.5 text-[11px] font-semibold text-primary backdrop-blur sm:text-xs">
+          <Sparkles className="h-3 w-3 animate-pulse" />
           <span className="font-latin tracking-wider">YOUR SPINE, OUR PRIORITY</span>
         </span>
+
 
         <h1 className="reveal mt-6 font-display text-3xl font-extrabold leading-[1.25] text-foreground sm:text-5xl md:text-6xl">
           મણકા અને સાંધાના દુખાવામાંથી{" "}
