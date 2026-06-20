@@ -529,9 +529,6 @@ function Contact() {
     <section id="contact" className="bg-[var(--surface)] px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="font-latin text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">
-            Contact
-          </span>
           <h2 className="mt-2 font-display text-3xl font-bold text-foreground sm:text-4xl">
             અમારો સંપર્ક
           </h2>
@@ -544,10 +541,6 @@ function Contact() {
                 <MapPin className="h-5 w-5 shrink-0 text-primary" />
                 <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
                   વિશ્વાસ ક્લિનિક, રામનગર ૬, અક્ષર ડે સ્કૂલ પાસે, કોઠારિયા ચોકડી, રાજકોટ – ૩૬૦૦૦૨
-                  <br />
-                  <span className="font-latin text-xs text-muted-foreground/80">
-                    Vishvas Clinic, Ramnagar 6, Nr. Akshar Day School, Kothariya Chowkdi, Rajkot – 360002
-                  </span>
                 </p>
               </div>
               <div className="flex gap-3">
@@ -573,7 +566,7 @@ function Contact() {
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
               >
                 <MessageCircle className="h-4 w-4" />
-                WhatsApp
+                વોટ્સએપ
               </a>
               <a
                 href={TEL}
