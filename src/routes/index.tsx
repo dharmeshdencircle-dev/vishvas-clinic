@@ -707,7 +707,7 @@ function Contact() {
               </a>
               <a
                 href={TEL}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:bg-white/5"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-foreground/30 px-5 py-3 text-sm font-semibold text-foreground hover:bg-foreground/5"
               >
                 <Phone className="h-4 w-4" />
                 કૉલ કરો
