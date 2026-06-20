@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import drKhushali from "@/assets/dr-khushali.png.asset.json";
 import {
@@ -478,6 +479,17 @@ function Timing() {
 }
 
 function InstagramFeed() {
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://elfsightcdn.com/platform.js";
+    script.async = true;
+    document.body.appendChild(script);
+
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
+
   return (
     <section id="instagram" className="px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-5xl">
@@ -493,19 +505,8 @@ function InstagramFeed() {
           </p>
         </div>
 
-        {/* Elfsight Instagram Feed widget placeholder — paste embed code inside this div */}
-        <div
-          id="instagram-feed"
-          className="mt-10 grid grid-cols-3 gap-2 sm:gap-3"
-        >
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div
-              key={i}
-              className="grid aspect-square place-items-center rounded-xl border border-border bg-card text-muted-foreground"
-            >
-              <Instagram className="h-8 w-8 opacity-40" />
-            </div>
-          ))}
+        <div className="mt-10">
+          <div className="elfsight-app-536d9d11-8786-4d6b-ac2c-596b76f3d7a7" data-elfsight-app-lazy="" />
         </div>
 
         <div className="mt-8 text-center">
