@@ -347,6 +347,15 @@ function Services() {
           ))}
         </div>
 
+        <div className="mt-10 text-center">
+          <Link
+            to="/sciatica"
+            className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-card px-6 py-3 text-sm font-semibold text-foreground transition hover:border-primary hover:bg-primary/10"
+          >
+            સાઈટિકાની વિગતવાર સારવાર માર્ગદર્શિકા →
+          </Link>
+        </div>
+
       </div>
     </section>
   );
