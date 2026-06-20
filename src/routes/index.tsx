@@ -325,12 +325,12 @@ function Services() {
         </div>
 
         <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
-          {services.map(({ icon: Icon, label }) => (
+          {services.map(({ icon: Icon, label }, i) => (
             <div
               key={label}
-              className="group rounded-2xl border border-border bg-background p-5 text-center transition hover:-translate-y-1 hover:border-primary hover:shadow-[0_0_30px_-8px_rgba(192,57,43,0.5)] sm:p-6"
+              className={`reveal delay-${(i % 4) + 1} group card-lift rounded-2xl border border-border bg-background p-5 text-center hover:border-primary sm:p-6`}
             >
-              <div className="mx-auto grid h-14 w-14 place-items-center rounded-xl border border-primary/30 bg-primary/10">
+              <div className="mx-auto grid h-14 w-14 place-items-center rounded-xl border border-primary/30 bg-primary/10 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
                 <Icon className="h-7 w-7 text-primary" />
               </div>
               <div className="mt-4 text-sm font-semibold text-foreground sm:text-base">
@@ -339,6 +339,7 @@ function Services() {
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );
