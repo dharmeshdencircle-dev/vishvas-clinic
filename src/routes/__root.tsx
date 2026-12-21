@@ -12,6 +12,10 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { siteUrl } from "../lib/site";
+
+// Social preview image, kept in public/ so it no longer depends on Lovable's storage.
+const SOCIAL_IMAGE = siteUrl("/social-preview.webp");
 
 function NotFoundComponent() {
   return (
@@ -62,7 +66,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             Try again
           </button>
           <a
-            href="/"
+            href={import.meta.env.BASE_URL}
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Go home
@@ -86,10 +90,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "Dr. Khushali's Spine Clinic - Rajkot" },
       { name: "twitter:description", content: "વિશ્વાસ સાથે સારવાર, દવા વગર રાહત. રાજકોટની વિશ્વાસપાત્ર મહિલા કાઇરોપ્રેક્ટર દ્વારા Bone Setting સારવાર." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/vwE8zYr2kmPTNEzaM0BqBbnETMq2/social-images/social-1781940849879-681858988_17877018216592639_5705730905993317833_n.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/vwE8zYr2kmPTNEzaM0BqBbnETMq2/social-images/social-1781940849879-681858988_17877018216592639_5705730905993317833_n.webp" },
+      { property: "og:image", content: SOCIAL_IMAGE },
+      { name: "twitter:image", content: SOCIAL_IMAGE },
     ],
     links: [
+      // Explicit icon link so the favicon also loads when the site is served from a sub-path.
+      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.ico` },
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },

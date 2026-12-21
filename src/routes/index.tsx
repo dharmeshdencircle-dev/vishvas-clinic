@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import drKhushali from "@/assets/dr-khushali.png.asset.json";
+// Doctor's photo, stored in the repo so it no longer depends on Lovable's asset storage.
+import drKhushali from "@/assets/dr-khushali.png";
+import { siteUrl } from "@/lib/site";
 import {
   Phone,
   MapPin,
@@ -30,11 +32,11 @@ export const Route = createFileRoute("/")({
         content:
           "રાજકોટની વિશ્વાસપાત્ર મહિલા કાઇરોપ્રેક્ટર ડૉ. ખુશાલી પટેલ દ્વારા Bone Setting સારવાર. કોઈ દવા નહીં, કોઈ ઈન્જેક્શન નહીં, કોઈ ઓપરેશન નહીં.",
       },
-      { property: "og:url", content: "https://vishvas-clinic.lovable.app/" },
+      { property: "og:url", content: siteUrl("/") },
     ],
     links: [
-      { rel: "canonical", href: "https://vishvas-clinic.lovable.app/" },
-      { rel: "preload", as: "image", href: drKhushali.url, fetchpriority: "high" },
+      { rel: "canonical", href: siteUrl("/") },
+      { rel: "preload", as: "image", href: drKhushali, fetchpriority: "high" },
     ],
     scripts: [
       {
@@ -45,9 +47,9 @@ export const Route = createFileRoute("/")({
           name: "Dr. Khushali's Spine Clinic",
           alternateName: "Vishvas Clinic",
           medicalSpecialty: "Chiropractic",
-          url: "https://vishvas-clinic.lovable.app/",
+          url: siteUrl("/"),
           telephone: "+91-96628-77200",
-          image: "https://vishvas-clinic.lovable.app/favicon.ico",
+          image: siteUrl("/favicon.ico"),
           address: {
             "@type": "PostalAddress",
             streetAddress: "Vishvas Clinic, Ramnagar 6, near Akshar Day School, Kothariya Chowkdi",
@@ -356,7 +358,7 @@ function AboutDoctor() {
         <div className="reveal reveal-left mx-auto w-full max-w-xs">
           <div className="float-slow relative mx-auto aspect-square w-full overflow-hidden rounded-full border-2 border-primary p-2 shadow-[var(--shadow-glow)] transition hover:scale-[1.02]">
             <img
-              src={drKhushali.url}
+              src={drKhushali}
               alt="ડૉ. ખુશાલી એચ. પટેલ"
               width={400}
               height={400}

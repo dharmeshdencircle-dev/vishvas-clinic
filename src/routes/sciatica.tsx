@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Phone, MessageCircle, MapPin, CheckCircle2, Activity, Bone, Footprints, Sparkles } from "lucide-react";
+import { siteUrl } from "@/lib/site";
 
-const URL = "https://vishvas-clinic.lovable.app/sciatica";
+const URL = siteUrl("/sciatica");
 const TITLE = "Sciatica Treatment in Rajkot | સાઈટિકાની સારવાર";
 const DESC =
   "રાજકોટમાં દવા, ઈન્જેક્શન કે ઓપરેશન વગર સાઈટિકાની સારવાર. Dr. Khushali's Spine Clinic ખાતે Bone Setting પદ્ધતિથી પગ-કમરના દુખાવાથી કાયમી રાહત.";
@@ -44,7 +45,7 @@ export const Route = createFileRoute("/sciatica")({
           publisher: {
             "@type": "Physician",
             name: "Dr. Khushali's Spine Clinic",
-            url: "https://vishvas-clinic.lovable.app/",
+            url: siteUrl("/"),
             telephone: "+91-96628-77200",
             address: {
               "@type": "PostalAddress",

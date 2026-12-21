@@ -140,3 +140,18 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Hosting on GitHub Pages
+
+Every push to `main`, including edits synced from Lovable, builds the site as static pages and publishes it with [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
+
+- **Live site**: https://dharmeshdencircle-dev.github.io/vishvas-clinic/
+- All images are stored in this repository (`src/assets/` and `public/`), so the site does not depend on Lovable.
+
+### Connecting a custom domain
+
+1. At the domain provider, add these DNS records:
+   - Four `A` records for the root domain: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - One `CNAME` record for `www` pointing to `dharmeshdencircle-dev.github.io`
+2. In **Settings → Pages → Custom domain**, enter the domain and save. Tick **Enforce HTTPS** once GitHub has issued the certificate.
+3. In the **Actions** tab, run **Deploy to GitHub Pages** again. This step is required: the build then switches page paths, canonical links, social tags, `robots.txt` and the sitemap to the new domain. No code change is needed.

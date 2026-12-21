@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://vishvas-clinic.lovable.app/sitemap.xml
