@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Phone, MessageCircle, MapPin, CheckCircle2, Activity, Bone, Footprints, Sparkles } from "lucide-react";
-import { CLINIC, CLINIC_ID, faqJsonLd, type FaqItem } from "@/lib/clinic";
+import { CLINIC, clinicSummaryJsonLd, faqJsonLd, type FaqItem } from "@/lib/clinic";
 import { siteUrl } from "@/lib/site";
 
 const URL = siteUrl("/sciatica");
@@ -63,14 +63,7 @@ export const Route = createFileRoute("/sciatica")({
             },
           },
           mainEntityOfPage: URL,
-          publisher: {
-            "@type": "Physician",
-            "@id": CLINIC_ID,
-            name: CLINIC.name,
-            url: siteUrl("/"),
-            telephone: CLINIC.telephone,
-            address: { "@type": "PostalAddress", ...CLINIC.address },
-          },
+          publisher: clinicSummaryJsonLd(),
         }),
       },
       { type: "application/ld+json", children: JSON.stringify(faqJsonLd(FAQ_ITEMS)) },

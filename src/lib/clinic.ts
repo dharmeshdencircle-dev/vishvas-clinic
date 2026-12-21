@@ -1,6 +1,8 @@
 // Clinic facts shared by the structured data (JSON-LD) on each page and by llms.txt.
 // Keep them in line with what the pages show: address, hours, fees and contact details.
-import { siteUrl } from "./site";
+import doctorPhoto from "@/assets/dr-khushali-800.webp";
+
+import { absoluteUrl, siteUrl } from "./site";
 
 export const CLINIC = {
   name: "Dr. Khushali's Spine Clinic",
@@ -33,6 +35,9 @@ export const OPENING_HOURS = [
 /** Stable id so other pages can point to the same clinic entity. */
 export const CLINIC_ID = siteUrl("/#clinic");
 
+/** The doctor's photo as an absolute URL, for structured data. */
+export const CLINIC_IMAGE = absoluteUrl(doctorPhoto);
+
 export type FaqItem = { q: string; a: string };
 
 /** FAQPage structured data built from the questions shown on the page. */
@@ -49,7 +54,7 @@ export function faqJsonLd(items: readonly FaqItem[]) {
 }
 
 /** Clinic (Physician) structured data for the home page. */
-export function clinicJsonLd({ description, image }: { description: string; image: string }) {
+export function clinicJsonLd({ description }: { description: string }) {
   return {
     "@context": "https://schema.org",
     "@type": "Physician",
@@ -60,7 +65,7 @@ export function clinicJsonLd({ description, image }: { description: string; imag
     medicalSpecialty: "Chiropractic",
     url: siteUrl("/"),
     telephone: CLINIC.telephone,
-    image,
+    image: CLINIC_IMAGE,
     logo: siteUrl("/apple-touch-icon.png"),
     priceRange: CLINIC.priceRange,
     address: { "@type": "PostalAddress", ...CLINIC.address },
@@ -86,5 +91,19 @@ export function websiteJsonLd() {
     alternateName: CLINIC.alternateName,
     url: siteUrl("/"),
     inLanguage: "gu",
+  };
+}
+
+/** Short clinic entry for other pages (for example as a page's publisher). */
+export function clinicSummaryJsonLd() {
+  return {
+    "@type": "Physician",
+    "@id": CLINIC_ID,
+    name: CLINIC.name,
+    url: siteUrl("/"),
+    telephone: CLINIC.telephone,
+    image: CLINIC_IMAGE,
+    priceRange: CLINIC.priceRange,
+    address: { "@type": "PostalAddress", ...CLINIC.address },
   };
 }

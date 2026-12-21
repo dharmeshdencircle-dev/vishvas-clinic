@@ -6,7 +6,7 @@ import drKhushali400 from "@/assets/dr-khushali-400.webp";
 import drKhushali600 from "@/assets/dr-khushali-600.webp";
 import drKhushali800 from "@/assets/dr-khushali-800.webp";
 import { clinicJsonLd, faqJsonLd, websiteJsonLd, type FaqItem } from "@/lib/clinic";
-import { absoluteUrl, siteUrl } from "@/lib/site";
+import { siteUrl } from "@/lib/site";
 import {
   Phone,
   MapPin,
@@ -71,9 +71,7 @@ export const Route = createFileRoute("/")({
     scripts: [
       {
         type: "application/ld+json",
-        children: JSON.stringify(
-          clinicJsonLd({ description: DESCRIPTION, image: absoluteUrl(drKhushali800) }),
-        ),
+        children: JSON.stringify(clinicJsonLd({ description: DESCRIPTION })),
       },
       { type: "application/ld+json", children: JSON.stringify(websiteJsonLd()) },
       { type: "application/ld+json", children: JSON.stringify(faqJsonLd(FAQ_ITEMS)) },
