@@ -1,12 +1,33 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Phone, MessageCircle, MapPin, CheckCircle2, Activity, Bone, Footprints, Sparkles } from "lucide-react";
+import { CLINIC, CLINIC_ID, faqJsonLd, type FaqItem } from "@/lib/clinic";
 import { siteUrl } from "@/lib/site";
 
 const URL = siteUrl("/sciatica");
 const TITLE = "Sciatica Treatment in Rajkot | સાઈટિકાની સારવાર";
 const DESC =
   "રાજકોટમાં દવા, ઈન્જેક્શન કે ઓપરેશન વગર સાઈટિકાની સારવાર. Dr. Khushali's Spine Clinic ખાતે Bone Setting પદ્ધતિથી પગ-કમરના દુખાવાથી કાયમી રાહત.";
+
+// Shown in the FAQ section and used for the FAQ structured data, so the two always match.
+const FAQ_ITEMS: FaqItem[] = [
+  {
+    q: "શું સાઈટિકા કાયમ માટે મટી શકે છે?",
+    a: "હા. યોગ્ય Bone Setting સારવાર અને posture સુધારણા સાથે મોટાભાગના દર્દીઓને કાયમી રાહત મળે છે.",
+  },
+  {
+    q: "કેટલા sessions જરૂરી પડે?",
+    a: "દુખાવાની તીવ્રતા પ્રમાણે સામાન્ય રીતે થોડા sessions પૂરતા હોય છે. પ્રથમ assessment પછી ચોક્કસ યોજના આપવામાં આવે છે.",
+  },
+  {
+    q: "શું સારવાર દરમિયાન દુખાવો થાય?",
+    a: "ના. Bone Setting એ સલામત manual technique છે; મોટાભાગના દર્દીઓ પહેલા session પછી જ રાહત અનુભવે છે.",
+  },
+  {
+    q: "ક્લિનિક ક્યાં આવેલું છે?",
+    a: "Vishvas Clinic, Ramnagar 6, Akshar Day School પાસે, Kothariya Chowkdi, Rajkot — 360002.",
+  },
+];
 
 export const Route = createFileRoute("/sciatica")({
   head: () => ({
@@ -44,50 +65,23 @@ export const Route = createFileRoute("/sciatica")({
           mainEntityOfPage: URL,
           publisher: {
             "@type": "Physician",
-            name: "Dr. Khushali's Spine Clinic",
+            "@id": CLINIC_ID,
+            name: CLINIC.name,
             url: siteUrl("/"),
-            telephone: "+91-96628-77200",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "Vishvas Clinic, Ramnagar 6, near Akshar Day School, Kothariya Chowkdi",
-              addressLocality: "Rajkot",
-              addressRegion: "Gujarat",
-              postalCode: "360002",
-              addressCountry: "IN",
-            },
+            telephone: CLINIC.telephone,
+            address: { "@type": "PostalAddress", ...CLINIC.address },
           },
         }),
       },
+      { type: "application/ld+json", children: JSON.stringify(faqJsonLd(FAQ_ITEMS)) },
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: [
-            {
-              "@type": "Question",
-              name: "સાઈટિકા શું છે?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "સાઈટિકા એ કમરથી શરૂ થઈ પગ સુધી ઉતરતો દુખાવો છે, જે sciatic nerve પર દબાણ આવવાથી થાય છે.",
-              },
-            },
-            {
-              "@type": "Question",
-              name: "શું સાઈટિકાની સારવાર ઓપરેશન વગર શક્ય છે?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "હા. Dr. Khushali's Spine Clinic ખાતે Bone Setting પદ્ધતિ દ્વારા દવા, ઈન્જેક્શન કે ઓપરેશન વગર સાઈટિકાની કાયમી રાહત આપવામાં આવે છે.",
-              },
-            },
-            {
-              "@type": "Question",
-              name: "રાજકોટમાં સાઈટિકા ડોક્ટર ક્યાં મળશે?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "Vishvas Clinic, Ramnagar 6, Kothariya Chowkdi, Rajkot ખાતે ડૉ. ખુશાલી પટેલ સાઈટિકાની સારવાર આપે છે. ફોન: +91-96628-77200.",
-              },
-            },
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: CLINIC.name, item: siteUrl("/") },
+            { "@type": "ListItem", position: 2, name: "Sciatica Treatment", item: URL },
           ],
         }),
       },
@@ -167,7 +161,7 @@ function SciaticaPage() {
               </a>
               <a
                 href="tel:+919662877200"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-transparent px-7 py-3.5 text-base font-semibold text-white sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-foreground/30 bg-transparent px-7 py-3.5 text-base font-semibold text-foreground hover:bg-foreground/5 sm:w-auto"
               >
                 <Phone className="h-5 w-5" /> +91 96628 77200
               </a>
@@ -298,22 +292,9 @@ function SciaticaPage() {
               વારંવાર પૂછાતા પ્રશ્નો
             </h2>
             <div className="mt-6 space-y-4">
-              <Faq
-                q="શું સાઈટિકા કાયમ માટે મટી શકે છે?"
-                a="હા. યોગ્ય Bone Setting સારવાર અને posture સુધારણા સાથે મોટાભાગના દર્દીઓને કાયમી રાહત મળે છે."
-              />
-              <Faq
-                q="કેટલા sessions જરૂરી પડે?"
-                a="દુખાવાની તીવ્રતા પ્રમાણે સામાન્ય રીતે થોડા sessions પૂરતા હોય છે. પ્રથમ assessment પછી ચોક્કસ યોજના આપવામાં આવે છે."
-              />
-              <Faq
-                q="શું સારવાર દરમિયાન દુખાવો થાય?"
-                a="ના. Bone Setting એ સલામત manual technique છે; મોટાભાગના દર્દીઓ પહેલા session પછી જ રાહત અનુભવે છે."
-              />
-              <Faq
-                q="ક્લિનિક ક્યાં આવેલું છે?"
-                a="Vishvas Clinic, Ramnagar 6, Akshar Day School પાસે, Kothariya Chowkdi, Rajkot — 360002."
-              />
+              {FAQ_ITEMS.map((it) => (
+                <Faq key={it.q} q={it.q} a={it.a} />
+              ))}
             </div>
           </div>
         </section>
@@ -340,7 +321,7 @@ function SciaticaPage() {
                 href="https://maps.app.goo.gl/ZttyqMB9EEZNJdxz7"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-base font-semibold text-white sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-foreground/30 px-7 py-3.5 text-base font-semibold text-foreground hover:bg-foreground/5 sm:w-auto"
               >
                 <MapPin className="h-5 w-5" /> View on Map
               </a>
@@ -352,8 +333,9 @@ function SciaticaPage() {
       <footer className="border-t border-border/60 bg-background">
         <div className="mx-auto max-w-6xl px-4 py-8 text-center text-xs text-muted-foreground sm:px-6 flex flex-col gap-2 items-center justify-center">
           <div>
-            © {new Date().getFullYear()} Dr. Khushali's Spine Clinic, Rajkot.{" "}
-            <Link to="/" className="text-primary hover:underline">
+            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Dr. Khushali's Spine
+            Clinic, Rajkot.{" "}
+            <Link to="/" className="text-primary underline underline-offset-2">
               Home
             </Link>
           </div>

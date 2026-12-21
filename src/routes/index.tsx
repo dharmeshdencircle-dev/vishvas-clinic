@@ -1,9 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 // Doctor's photo, stored in the repo so it no longer depends on Lovable's asset storage.
-// Web copy: 800×800 WebP (~35 KB). The full-size original stays in src/assets/dr-khushali.png.
-import drKhushali from "@/assets/dr-khushali.webp";
-import { siteUrl } from "@/lib/site";
+// Web copies at three sizes (14–35 KB); the full-size original stays in src/assets/dr-khushali.png.
+import drKhushali400 from "@/assets/dr-khushali-400.webp";
+import drKhushali600 from "@/assets/dr-khushali-600.webp";
+import drKhushali800 from "@/assets/dr-khushali-800.webp";
+import { clinicJsonLd, faqJsonLd, websiteJsonLd, type FaqItem } from "@/lib/clinic";
+import { absoluteUrl, siteUrl } from "@/lib/site";
 import {
   Phone,
   MapPin,
@@ -24,112 +27,56 @@ import {
   HelpCircle,
 } from "lucide-react";
 
+const TITLE = "Chiropractor in Rajkot | Dr. Khushali's Spine Clinic";
+const DESCRIPTION =
+  "રાજકોટની વિશ્વાસપાત્ર મહિલા કાઇરોપ્રેક્ટર ડૉ. ખુશાલી પટેલ દ્વારા Bone Setting સારવાર. કોઈ દવા નહીં, કોઈ ઈન્જેક્શન નહીં, કોઈ ઓપરેશન નહીં.";
+const DR_KHUSHALI_SRCSET = `${drKhushali400} 400w, ${drKhushali600} 600w, ${drKhushali800} 800w`;
+
+// Shown in the FAQ section and used for the FAQ structured data, so the two always match.
+const FAQ_ITEMS: FaqItem[] = [
+  {
+    q: "શું સારવાર દરમિયાન દવા કે ઈન્જેક્શન આપવામાં આવે છે?",
+    a: "ના. અમારી સારવાર સંપૂર્ણપણે દવા, ઈન્જેક્શન અને ઓપરેશન વગરની છે. માત્ર Bone Setting પદ્ધતિ દ્વારા કાયમી રાહત આપવામાં આવે છે.",
+  },
+  {
+    q: "કેટલા sessions જરૂરી પડે?",
+    a: "મોટાભાગના દર્દીઓને ૩ થી ૫ sessions માં સ્પષ્ટ ફરક અનુભવાય છે. દુખાવાની તીવ્રતા પ્રમાણે ડૉ. ખુશાલી પ્રથમ assessment પછી ચોક્કસ યોજના આપે છે.",
+  },
+  {
+    q: "શું સારવાર દરમિયાન દુખાવો થાય?",
+    a: "ના. Bone Setting એ સલામત manual technique છે. મોટાભાગના દર્દીઓ પહેલા session પછી જ રાહતની અનુભૂતિ કરે છે.",
+  },
+  {
+    q: "Appointment કેવી રીતે લેવી?",
+    a: "પહેલા +91 96628 77200 પર ફોન કે WhatsApp કરો અને સમય નક્કી કરો. appointment વગર સીધા આવવાનું ટાળો.",
+  },
+  {
+    q: "ક્લિનિક ક્યાં આવેલું છે અને સમય શું છે?",
+    a: "વિશ્વાસ ક્લિનિક, રામનગર ૬, અક્ષર ડે સ્કૂલ પાસે, કોઠારિયા ચોકડી, રાજકોટ. સોમ–શનિ: ૧૦:૦૦–૧:૦૦ અને ૪:૦૦–૯:૦૦. રવિવાર: ૧૦:૦૦–૧:૦૦.",
+  },
+];
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Dr. Khushali's Spine Clinic, Rajkot" },
-      {
-        name: "description",
-        content:
-          "રાજકોટની વિશ્વાસપાત્ર મહિલા કાઇરોપ્રેક્ટર ડૉ. ખુશાલી પટેલ દ્વારા Bone Setting સારવાર. કોઈ દવા નહીં, કોઈ ઈન્જેક્શન નહીં, કોઈ ઓપરેશન નહીં.",
-      },
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
       { property: "og:url", content: siteUrl("/") },
     ],
-    links: [
-      { rel: "canonical", href: siteUrl("/") },
-      { rel: "preload", as: "image", href: drKhushali, fetchpriority: "high" },
-    ],
+    links: [{ rel: "canonical", href: siteUrl("/") }],
     scripts: [
       {
         type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Physician",
-          name: "Dr. Khushali's Spine Clinic",
-          alternateName: "Vishvas Clinic",
-          medicalSpecialty: "Chiropractic",
-          url: siteUrl("/"),
-          telephone: "+91-96628-77200",
-          image: siteUrl("/favicon.ico"),
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "Vishvas Clinic, Ramnagar 6, near Akshar Day School, Kothariya Chowkdi",
-            addressLocality: "Rajkot",
-            addressRegion: "Gujarat",
-            postalCode: "360002",
-            addressCountry: "IN",
-          },
-          openingHoursSpecification: [
-            {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-              opens: "10:00",
-              closes: "13:00",
-            },
-            {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-              opens: "16:00",
-              closes: "21:00",
-            },
-            {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: "Sunday",
-              opens: "10:00",
-              closes: "13:00",
-            },
-          ],
-        }),
+        children: JSON.stringify(
+          clinicJsonLd({ description: DESCRIPTION, image: absoluteUrl(drKhushali800) }),
+        ),
       },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: [
-            {
-              "@type": "Question",
-              name: "શું સારવાર દરમિયાન દવા કે ઈન્જેક્શન આપવામાં આવે છે?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "ના. અમારી સારવાર સંપૂર્ણપણે દવા, ઈન્જેક્શન અને ઓપરેશન વગરની છે. માત્ર Bone Setting પદ્ધતિ દ્વારા કાયમી રાહત આપવામાં આવે છે.",
-              },
-            },
-            {
-              "@type": "Question",
-              name: "કેટલા sessions જરૂરી પડે?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "મોટાભાગના દર્દીઓને ૩ થી ૫ sessions માં સ્પષ્ટ ફરક અનુભવાય છે.",
-              },
-            },
-            {
-              "@type": "Question",
-              name: "શું સારવાર દરમિયાન દુખાવો થાય?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "ના. Bone Setting એ સલામત manual technique છે; મોટાભાગના દર્દીઓ પહેલા session પછી જ રાહત અનુભવે છે.",
-              },
-            },
-            {
-              "@type": "Question",
-              name: "Appointment કેવી રીતે લેવી?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "+91 96628 77200 પર ફોન કે WhatsApp કરી સમય નક્કી કરો.",
-              },
-            },
-            {
-              "@type": "Question",
-              name: "ક્લિનિક ક્યાં છે અને સમય શું છે?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "વિશ્વાસ ક્લિનિક, રામનગર ૬, કોઠારિયા ચોકડી, રાજકોટ. સોમ–શનિ ૧૦–૧, ૪–૯; રવિ ૧૦–૧.",
-              },
-            },
-          ],
-        }),
-      },
+      { type: "application/ld+json", children: JSON.stringify(websiteJsonLd()) },
+      { type: "application/ld+json", children: JSON.stringify(faqJsonLd(FAQ_ITEMS)) },
     ],
   }),
   component: Index,
@@ -304,31 +251,33 @@ function SpineDecor() {
 }
 
 function Hero() {
+  // Hero content uses CSS-only entrance animations (hero-in / hero-rise), not the scroll
+  // reveal, so it is visible at first paint without waiting for JavaScript.
   return (
     <section id="hero" className="relative overflow-hidden spine-bg">
       <SpineDecor />
       <div className="relative mx-auto max-w-5xl px-4 pb-20 pt-16 text-center sm:px-6 sm:pt-24 md:pb-32 md:pt-32">
-        <span className="reveal reveal-zoom inline-flex items-center gap-2 rounded-full border border-primary/40 bg-card/70 px-4 py-1.5 text-[11px] font-semibold text-primary backdrop-blur sm:text-xs">
+        <span className="hero-in inline-flex items-center gap-2 rounded-full border border-primary/40 bg-card/70 px-4 py-1.5 text-[11px] font-semibold text-primary backdrop-blur sm:text-xs">
           <Sparkles className="h-3 w-3 animate-pulse" />
           <span className="font-latin tracking-wider">YOUR SPINE, OUR PRIORITY</span>
         </span>
 
 
-        <h1 className="reveal mt-6 font-display text-3xl font-extrabold leading-[1.25] text-foreground sm:text-5xl md:text-6xl">
+        <h1 className="hero-rise mt-6 font-display text-3xl font-extrabold leading-[1.25] text-foreground sm:text-5xl md:text-6xl">
           મણકા અને સાંધાના દુખાવામાંથી{" "}
           <span className="shimmer-text">કાયમી રાહત</span>
         </h1>
 
-        <p className="reveal delay-1 mx-auto mt-6 max-w-xl text-base font-medium text-muted-foreground sm:text-lg">
+        <p className="hero-in delay-1 mx-auto mt-6 max-w-xl text-base font-medium text-muted-foreground sm:text-lg">
           કોઈ દવા નહીં <span className="text-primary">•</span> કોઈ ઈન્જેક્શન નહીં{" "}
           <span className="text-primary">•</span> કોઈ ઓપરેશન નહીં
         </p>
 
-        <p className="reveal delay-2 mt-3 text-sm text-muted-foreground sm:text-base">
+        <p className="hero-in delay-2 mt-3 text-sm text-muted-foreground sm:text-base">
           માત્ર ૩ થી ૫ સેશનમાં ફરક અનુભવો
         </p>
 
-        <div className="reveal delay-3 mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="hero-in delay-3 mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
             href={WHATSAPP}
             target="_blank"
@@ -358,13 +307,15 @@ function AboutDoctor() {
       <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-[1fr_1.4fr] md:items-center">
         <div className="reveal reveal-left mx-auto w-full max-w-xs">
           <div className="float-slow relative mx-auto aspect-square w-full overflow-hidden rounded-full border-2 border-primary p-2 shadow-[var(--shadow-glow)] transition hover:scale-[1.02]">
+            {/* Shown at about 300px wide; the browser picks the size that fits the screen. */}
             <img
-              src={drKhushali}
+              src={drKhushali800}
+              srcSet={DR_KHUSHALI_SRCSET}
+              sizes="300px"
               alt="ડૉ. ખુશાલી એચ. પટેલ"
               width={400}
               height={400}
               className="h-full w-full rounded-full object-cover"
-              fetchPriority="high"
               decoding="async"
             />
 
@@ -668,19 +619,35 @@ function Timing() {
 }
 
 function InstagramFeed() {
+  const sectionRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://elfsightcdn.com/platform.js";
-    script.async = true;
-    document.body.appendChild(script);
+    const section = sectionRef.current;
+    if (!section) return;
+    let script: HTMLScriptElement | undefined;
+    // Load the third-party Instagram widget only when its section is about to scroll into
+    // view, so it does not slow down the first load of the page.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        script = document.createElement("script");
+        script.src = "https://elfsightcdn.com/platform.js";
+        script.async = true;
+        document.body.appendChild(script);
+      },
+      { rootMargin: "600px 0px" },
+    );
+    observer.observe(section);
 
     return () => {
-      document.body.removeChild(script);
+      observer.disconnect();
+      script?.remove();
     };
   }, []);
 
   return (
-    <section id="instagram" className="px-4 py-16 sm:px-6 sm:py-24">
+    <section ref={sectionRef} id="instagram" className="px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-5xl">
         <div className="mx-auto max-w-2xl text-center">
           <span className="font-latin text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">
@@ -715,28 +682,6 @@ function InstagramFeed() {
 }
 
 function FAQ() {
-  const items = [
-    {
-      q: "શું સારવાર દરમિયાન દવા કે ઈન્જેક્શન આપવામાં આવે છે?",
-      a: "ના. અમારી સારવાર સંપૂર્ણપણે દવા, ઈન્જેક્શન અને ઓપરેશન વગરની છે. માત્ર Bone Setting પદ્ધતિ દ્વારા કાયમી રાહત આપવામાં આવે છે.",
-    },
-    {
-      q: "કેટલા sessions જરૂરી પડે?",
-      a: "મોટાભાગના દર્દીઓને ૩ થી ૫ sessions માં સ્પષ્ટ ફરક અનુભવાય છે. દુખાવાની તીવ્રતા પ્રમાણે ડૉ. ખુશાલી પ્રથમ assessment પછી ચોક્કસ યોજના આપે છે.",
-    },
-    {
-      q: "શું સારવાર દરમિયાન દુખાવો થાય?",
-      a: "ના. Bone Setting એ સલામત manual technique છે. મોટાભાગના દર્દીઓ પહેલા session પછી જ રાહતની અનુભૂતિ કરે છે.",
-    },
-    {
-      q: "Appointment કેવી રીતે લેવી?",
-      a: "પહેલા +91 96628 77200 પર ફોન કે WhatsApp કરો અને સમય નક્કી કરો. appointment વગર સીધા આવવાનું ટાળો.",
-    },
-    {
-      q: "ક્લિનિક ક્યાં આવેલું છે અને સમય શું છે?",
-      a: "વિશ્વાસ ક્લિનિક, રામનગર ૬, અક્ષર ડે સ્કૂલ પાસે, કોઠારિયા ચોકડી, રાજકોટ. સોમ–શનિ: ૧૦:૦૦–૧:૦૦ અને ૪:૦૦–૯:૦૦. રવિવાર: ૧૦:૦૦–૧:૦૦.",
-    },
-  ];
   return (
     <section id="faq" className="px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-3xl">
@@ -753,7 +698,7 @@ function FAQ() {
         </div>
 
         <div className="mt-10 space-y-3">
-          {items.map((it, i) => (
+          {FAQ_ITEMS.map((it, i) => (
             <details
               key={it.q}
               className={`reveal delay-${(i % 5) + 1} group rounded-2xl border border-border bg-card p-5 transition hover:border-primary/60`}
@@ -763,7 +708,10 @@ function FAQ() {
                   <HelpCircle className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                   {it.q}
                 </span>
-                <span className="mt-1 text-primary transition-transform duration-300 group-open:rotate-45 text-2xl leading-none">
+                <span
+                  aria-hidden="true"
+                  className="mt-1 text-primary transition-transform duration-300 group-open:rotate-45 text-2xl leading-none"
+                >
                   +
                 </span>
               </summary>

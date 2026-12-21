@@ -12,3 +12,8 @@ export const SITE_URL = (
 export function siteUrl(path: string = "/"): string {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
+
+/** Absolute URL for a path that already includes the base path, such as an imported asset URL. */
+export function absoluteUrl(path: string): string {
+  return new URL(path, `${SITE_URL}/`).href;
+}

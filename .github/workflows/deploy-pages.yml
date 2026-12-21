@@ -1,5 +1,9 @@
 # Builds the site as static pages and publishes it on GitHub Pages.
 # Runs on every push to main, including changes synced from Lovable.
+#
+# Hardening: each action is pinned to a full commit SHA (the version is in the comment), and
+# each job gets only the permissions it needs. The build job, which installs packages, cannot
+# deploy; only the deploy job can.
 name: Deploy to GitHub Pages
 
 on:
@@ -7,10 +11,7 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 # One deployment at a time; let a running deployment finish before the next starts.
 concurrency:
@@ -20,18 +21,23 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
 
       # Reads the Pages settings: the github.io address now, or the custom domain once one is added.
       - id: pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - run: bun install --frozen-lockfile
 
@@ -41,19 +47,22 @@ jobs:
           GITHUB_PAGES: "true"
           # "/vishvas-clinic/" on github.io, "/" on a custom domain.
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-          # Used for canonical links, social tags, robots.txt and the sitemap.
+          # Used for canonical links, social tags, structured data, robots.txt, llms.txt and the sitemap.
           VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
 
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist/client
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

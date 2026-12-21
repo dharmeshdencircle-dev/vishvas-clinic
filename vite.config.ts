@@ -6,9 +6,13 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+import { githubPages404 } from "./scripts/github-pages-404";
+
 // Static build for GitHub Pages, switched on by .github/workflows/deploy-pages.yml.
 // Lovable builds never set GITHUB_PAGES, so they keep the default server-rendered output.
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
+// "/<repo>/" on github.io, "/" once a custom domain is connected (set by the workflow).
+const basePath = process.env.BASE_PATH || "/";
 
 export default defineConfig({
   tanstackStart: {
@@ -24,13 +28,14 @@ export default defineConfig({
         { path: "/sciatica" },
         { path: "/sitemap.xml" },
         { path: "/robots.txt" },
+        { path: "/llms.txt" },
       ],
     }),
   },
   ...(isGitHubPages && {
     // No server bundle is needed for static hosting; output goes to dist/client.
     nitro: false as const,
-    // "/<repo>/" on github.io, "/" once a custom domain is connected (set by the workflow).
-    vite: { base: process.env.BASE_PATH || "/" },
+    vite: { base: basePath },
+    plugins: [githubPages404(basePath)],
   }),
 });
