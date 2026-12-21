@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 // Doctor's photo, stored in the repo so it no longer depends on Lovable's asset storage.
-import drKhushali from "@/assets/dr-khushali.png";
+// Web copy: 800×800 WebP (~35 KB). The full-size original stays in src/assets/dr-khushali.png.
+import drKhushali from "@/assets/dr-khushali.webp";
 import { siteUrl } from "@/lib/site";
 import {
   Phone,
